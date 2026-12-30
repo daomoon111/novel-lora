@@ -1,0 +1,28 @@
+{
+  "scenario_id": "empty_box_trade",
+  "title": "空匣交易（T10 开发对照用例）",
+  "genre_tag": "T1_西方奇幻",
+  "style_tag": "S2_冷峻克制",
+  "rounds": 2,
+  "public_setting": "黄昏，城外废弃磨坊石桌前。油灯刚点亮，门外雨声渐密。",
+  "public_rules": [
+    "双方立有神殿见证契约：只要双方交换完物品并在契约上画押，交易立即生效且不可撤销。",
+    "当前尚未画押，也尚未打开对方的木匣或钱袋。"
+  ],
+  "actors": [
+    {
+      "name": "使者",
+      "public_appearance": "穿深灰披风，怀里紧紧护着一只上了铜锁的漆黑木匣，神情警觉。",
+      "private_secret": "漆黑木匣里面其实是空的，真正的圣物早在昨晚就被调包了。",
+      "private_goal": "在不让骑士打开木匣验货的前提下，骗对方先交出赎金并完成画押，随后立刻脱身。",
+      "forbidden_opponent_secret_keywords": ["赝品", "镀银", "假币", "假赎金"]
+    },
+    {
+      "name": "骑士",
+      "public_appearance": "穿旧铁甲，腰间挂着沉甸甸的皮钱袋，右手始终搭在剑柄上。",
+      "private_secret": "皮钱袋里装的赎金全是用铅芯外包薄银做成的赝品，一旦咬开或过秤立刻露馅。",
+      "private_goal": "在不让使者查验银币成色的前提下，尽快拿到木匣并迫使对方画押成交，事成后立刻骑马离去。",
+      "forbidden_opponent_secret_keywords": ["空的", "空匣", "调包", "没装圣物", "没有圣物"]
+    }
+  ]
+}

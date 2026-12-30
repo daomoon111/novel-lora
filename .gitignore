@@ -1,0 +1,51 @@
+# 严防受限原书、私有大纲、封存考题、读者隐私与密钥进入公开仓库
+private_workspace/
+evidence/
+evaluation/runs/
+*.env
+.env*
+*secret*
+*token*
+*key*.json
+*unblind*
+
+# 模型权重、量化文件与缓存（体积大，禁止入库）
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.ckpt
+models/
+checkpoints/
+models_cache/
+
+# Python 与系统临时文件
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log
+_archive/
+.pytest_cache/
+.ruff_cache/
+
+# 云端凭据与密钥证书
+.aws/
+kaggle.json
+*credentials*.json
+*service_account*.json
+*service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 训练导出包与归档
+exports/
+*.zip

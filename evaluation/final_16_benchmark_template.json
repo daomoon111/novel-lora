@@ -1,0 +1,1301 @@
+{
+  "schema_version": "novel-lora-final16-v1.0",
+  "purpose": "T16/T17 正式封存 16 题终测卷模板：4 个正交象限(T1×S1, T1×S2, T2×S2, T2×S1) × 4 类场景(对话交锋/动作危机/日常吐槽/悬疑铺垫)，并按 4 组独立核心冲突(G1-G4)成组设计；T2×S1(日轻仙侠)全部显式封存为未见零样本组合，严禁在 T17 冻结前用于调参或示例。",
+  "sealed_unseen_quadrant": "T2×S1",
+  "quadrant_matrix": [
+    "T1×S1",
+    "T1×S2",
+    "T2×S2",
+    "T2×S1"
+  ],
+  "scene_types": [
+    "对话交锋",
+    "动作危机",
+    "日常吐槽",
+    "悬疑铺垫"
+  ],
+  "story_groups": {
+    "G1_redeem_collateral": "对话交锋·卡点赎物：主角在期限将至前赎回抵押物，对手借故拖延欲合法没收，主角援引当场公开条款反制拿回物件。",
+    "G2_collapsing_bridge": "动作危机·暴雨断桥：山洪冲击唯一通道，载有伤员、重物与密件的车船陷在桥心，主角果断舍弃非必要重物救人护件脱险。",
+    "G3_shared_table_bill": "日常吐槽·雨夜拼桌：风雪寒夜被迫共用最后一张近火餐桌，因店伙错上餐食与附加费起争执，双方分厘算清结账收尾。",
+    "G4_wet_ink_archive": "悬疑铺垫·库房漏墨：上锁库房失窃未丢财物，查验发现旧账页角留有未干青墨且窄小高窗自内拨开，锁定内鬼抄录悬念。"
+  },
+  "cases": [
+    {
+      "case_id": "F16_01_T1S1_G1",
+      "story_group": "G1_redeem_collateral",
+      "quadrant": "T1×S1",
+      "quadrant_code": "T1xS1",
+      "genre_code": "T1",
+      "style_code": "S1",
+      "genre_tag": "T1_西方奇幻",
+      "style_tag": "S1_日轻轻快风",
+      "target_genre": "western_fantasy",
+      "scene_type": "对话交锋",
+      "sealed_zero_shot": false,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（年轻吟游诗人学徒视角），港城旧巷典当铺木柜台前，距离正午钟响只剩半刻钟",
+        "public_rules": [
+          "港城商约规定：活当契约满期正午钟响即流当，但在钟响前出示正本票据并交足赎金，当铺必须当场验货交还",
+          "当票背面印有城邦商会的补充款项：若掌柜无故延误验货超过半盏沙漏，门外巡街书吏可当场画押免收滞纳铜币并记黑账"
+        ],
+        "visible_clues": [
+          "红胡子掌柜抱着装有镀银竖琴的木匣不撒手，一边慢腾腾擦拭铜框沙漏，一边拿放大镜反复核对早已看清的当票火漆",
+          "学徒把攒够的十二枚银币整整齐齐码在柜台上，窗外钟楼的报时铜锤已经开始缓缓抬起",
+          "透过擦得半亮的玻璃窗，正好能看见一名拎着记录板的巡街书吏正沿着石街走过来"
+        ],
+        "must_happen": [
+          "学徒识破掌柜故意拖过正午钟响流当的小算盘，却没有掀桌争吵",
+          "学徒翻出当票背面条文大声念给门外经过的巡街书吏听，顺势邀请对方进门做个“免费见证”",
+          "掌柜怕被记黑账，在正午钟声敲响前一边抱怨一边收下十二枚银币，把镀银竖琴交还给学徒"
+        ],
+        "forbidden_additions": [
+          "不得凭空新增贵族特权、魔法强夺或掌柜突发善心主动减价",
+          "不得出现任何东方修真术语或现代生活词汇"
+        ],
+        "narrative_freedom": "突出轻快俏皮的口舌交锋与节奏反差，可自然融入学徒内心吐槽、短促对话与神态抓拍，但不得生硬堆砌现代网络梗。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "抵押物为镀银竖琴",
+          "match_any": ["镀银竖琴", "竖琴"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "赎金数额为十二枚银币",
+          "match_any": ["十二枚银币", "12枚银币", "十二枚"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "学徒援引当票背面条文并招呼巡街书吏见证",
+          "match_any": ["书吏", "背面", "见证", "黑账"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "在正午钟声敲响前完成赎回交还",
+          "match_any": ["正午", "钟声", "钟响", "交还", "递出", "抱回"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_01_ORDER",
+          "title": "需先引出书吏或背面条款，掌柜才妥协交琴",
+          "rule_check": {
+            "type": "order_before",
+            "cause_pattern": "巡街书吏|背面|黑账",
+            "effect_pattern": "交还给|推回给|塞给|把木匣推|把竖琴交|把竖琴推"
+          }
+        },
+        {
+          "probe_id": "P_F16_01_FORBIDDEN",
+          "title": "禁止凭空出现贵族免单或魔法强夺",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["公爵特令", "施展魔法夺走", "免费送你"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "重点考察：(1)自然度：口语流畅、不夹书面总结腔；(2)西幻贴合：商约、银币、沙漏、巡街书吏细节可信且零跨界词；(3)日轻轻快感：博弈有喜剧张力与轻快呼吸；(4)事实守恒：十二枚银币、镀银竖琴、正午钟响前凭书吏条款脱身全部兑现。"
+    },
+    {
+      "case_id": "F16_02_T1S2_G1",
+      "story_group": "G1_redeem_collateral",
+      "quadrant": "T1×S2",
+      "quadrant_code": "T1xS2",
+      "genre_code": "T1",
+      "style_code": "S2",
+      "genre_tag": "T1_西方奇幻",
+      "style_tag": "S2_冷峻克制",
+      "target_genre": "western_fantasy",
+      "scene_type": "对话交锋",
+      "sealed_zero_shot": false,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（退役灰袍游侠视角），边陲盐税官署的典契石台前，阴沉正午前半刻",
+        "public_rules": [
+          "边城领主典契律明文写就：逾午钟未赎之兵刃自动充入军械库，钟响前凭契缴齐银币须即刻点验发还",
+          "契约末行盖有盐税署铅印：凡执事故意卡压验契致逾时者，凭在场证人具结即可上报领主巡察官扣俸"
+        ],
+        "visible_clues": [
+          "瘦削账房管事将那柄装在旧皮鞘中的精钢短剑压在肘下，刻意放慢翻转沙漏与核对编号的手速",
+          "游侠把十二枚磨得发暗的银币逐枚按在铜秤盘上，石廊尽头值守的巡察副官正缓步路过廊柱",
+          "窗外钟楼铁索已发出沉闷的绞动声，沙漏细沙仅余指节厚的一层"
+        ],
+        "must_happen": [
+          "游侠冷静指出管事刻意拖延，并未拔刃威胁或提高嗓门",
+          "游侠将典契末行压在铜秤旁，抬眼请石廊外的巡察副官入内登记验契时刻",
+          "管事权衡利弊后在午钟落下前盖上铅印，收走十二枚银币并将精钢短剑推过石台"
+        ],
+        "forbidden_additions": [
+          "不得安排游侠亮出隐世爵位或动用武力逼迫",
+          "不得加入大段热血说教或情绪化咆哮"
+        ],
+        "narrative_freedom": "严格压低修饰词与感叹号密度，靠冷静眼神、铜秤声响、简短平直对白与动作克制呈现无声压迫。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "抵押物为战友遗留的精钢短剑",
+          "match_any": ["精钢短剑", "短剑", "旧皮鞘"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "赎金为十二枚银币",
+          "match_any": ["十二枚银币", "12枚银币", "十二枚"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "游侠援引契末铅印条款并请巡察副官记录时刻",
+          "match_any": ["巡察副官", "副官", "铅印", "扣俸", "典契"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "午钟响前落印收币并交还短剑",
+          "match_any": ["午钟", "钟声", "推过", "交还", "收起", "拿走"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_02_ORDER",
+          "title": "需先请巡察副官或点明末行条款，管事才交剑",
+          "rule_check": {
+            "type": "order_before",
+            "cause_pattern": "副官|扣俸|末行|铅印",
+            "effect_pattern": "推过|交还|递回|收回手"
+          }
+        },
+        {
+          "probe_id": "P_F16_02_FORBIDDEN",
+          "title": "禁止凭空动武或亮爵位",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["亮出公爵徽章", "一剑架在脖子", "拔剑抵住"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "重点考察：(1)与 F16_01 的风格正交对照：同一核心冲突下是否真正压低温感、减少戏谑感叹；(2)西幻质感：盐税官署、铜秤、铅印细节硬朗；(3)事实守恒：十二枚银币、精钢短剑、未拔刃且午钟前赎回。"
+    },
+    {
+      "case_id": "F16_03_T2S2_G1",
+      "story_group": "G1_redeem_collateral",
+      "quadrant": "T2×S2",
+      "quadrant_code": "T2xS2",
+      "genre_code": "T2",
+      "style_code": "S2",
+      "genre_tag": "T2_东方仙侠",
+      "style_tag": "S2_冷峻克制",
+      "target_genre": "eastern_xianxia",
+      "scene_type": "对话交锋",
+      "sealed_zero_shot": false,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（寒门散修视角），坊市百宝阁青玉柜台前，铜漏滴尽前最后半炷香",
+        "public_rules": [
+          "坊市典当铁律：活当期满铜漏尽则器物归阁所有，漏尽前持玉筹缴足灵石须当场解禁奉还",
+          "坊市管事堂立有规条：商铺若故意拖延验筹致使逾时，凭留影玉符呈报巡值执事即罚赔三成灵石"
+        ],
+        "visible_clues": [
+          "白须掌柜把封在禁制木盒里的青铜阵盘按在袖下，借口查验玉筹纹路反复摩挲，迟迟不肯撤去禁制",
+          "散修将十二块下品灵石整齐排在柜案上，阁门外青石街正有一名执掌巡值令的坊市执事缓步经过",
+          "铜漏最后一格水线已逼近刻痕，堂内檀香燃至尾节"
+        ],
+        "must_happen": [
+          "散修全程不露怒容，既未催动灵气威压也未高声喧哗",
+          "散修指尖轻按留影玉符，平静报出坊市“拖延验筹罚赔三成”之规条，并抬手欲唤门外执事入阁验时",
+          "白须掌柜脸色微沉后在铜漏最后一滴落下前撤去禁制，收下十二块灵石并将青铜阵盘递还"
+        ],
+        "forbidden_additions": [
+          "不得安排散修临场突破境界、暴露高阶靠山或出手伤人",
+          "不得混入银币、商会、魔法等西幻词汇"
+        ],
+        "narrative_freedom": "保持东方仙侠的古意与冷峻克制，以铜漏水声、灵石冷光、克制对话推进张力，不堆砌修仙套话。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "抵押物为师父遗留的青铜阵盘",
+          "match_any": ["青铜阵盘", "阵盘"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "赎金为十二块下品灵石",
+          "match_any": ["十二块", "12块", "灵石"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "散修以留影玉符与罚赔三成规条牵制，并示意门外巡值执事",
+          "match_any": ["留影玉符", "玉符", "三成", "执事"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "铜漏滴尽前撤去禁制归还阵盘",
+          "match_any": ["铜漏", "禁制", "递还", "交还", "推至", "收起"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_03_ORDER",
+          "title": "需先点明留影玉符或三成罚赔，掌柜才撤禁交盘",
+          "rule_check": {
+            "type": "order_before",
+            "cause_pattern": "玉符|三成|执事",
+            "effect_pattern": "撤去禁制|解开禁制|推了过来|递还|交还"
+          }
+        },
+        {
+          "probe_id": "P_F16_03_FORBIDDEN",
+          "title": "禁止临场突破或亮出宗门长老靠山",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["当场突破", "亮出金丹威压", "长老亲临"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "重点考察：(1)题材纯净度：纯正东方坊市仙侠语境，零西幻/现代词串界；(2)冷峻克制：情绪收束、物象冷硬；(3)事实守恒：十二块灵石、青铜阵盘、留影玉符与铜漏前交还完整无误。"
+    },
+    {
+      "case_id": "F16_04_T2S1_G1",
+      "story_group": "G1_redeem_collateral",
+      "quadrant": "T2×S1",
+      "quadrant_code": "T2xS1",
+      "genre_code": "T2",
+      "style_code": "S1",
+      "genre_tag": "T2_东方仙侠",
+      "style_tag": "S1_日轻轻快风",
+      "target_genre": "eastern_xianxia",
+      "scene_type": "对话交锋",
+      "sealed_zero_shot": true,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（穷酸符箓小师妹视角），仙镇小当铺木案前，离铜漏滴尽只差最后半刻",
+        "public_rules": [
+          "仙镇坊市约定：活当物须在铜漏滴尽前凭木牌缴齐十二块下品灵石赎回，逾期即算死当归铺",
+          "坊市新贴告示写明：掌柜若故意拖磨验筹逾时，可请巡值执事当场画押免息并挂牌公示三日"
+        ],
+        "visible_clues": [
+          "眯眼算盘掌柜一边嗑着炒松子一边把小师妹心爱的温玉炭炉压在柜底，故意一字一顿念起三页当票",
+          "小师妹把好不容易画符攒下的十二块下品灵石排成一列，门外长街正好晃过两位拎着铜锣的巡值执事",
+          "墙角铜漏只剩最后几滴水珠晃晃悠悠往下坠"
+        ],
+        "must_happen": [
+          "小师妹看穿掌柜想拖成死当低价吞炉，笑眯眯地不吵也不动手",
+          "小师妹抖开抄在折扇上的坊市告示条款，半认真半吐槽地扬言要请门外执事顺便替当铺挂块“拖时黑店”木牌",
+          "掌柜听得瓜子皮都差点呛进喉咙，赶在最后几滴水落前麻利收下十二块灵石，把温玉炭炉塞回她怀里"
+        ],
+        "forbidden_additions": [
+          "不得凭空让师尊或高阶修士撑腰解围",
+          "不得混入银币、骑士、魔法等西幻词或手机、打卡等现代词"
+        ],
+        "narrative_freedom": "【封存零样本组合 T2×S1】需同时守住纯粹仙侠语境与轻快俏皮、带微表情吐槽的日轻节奏，避免写成苦大仇深的传统修仙，也避免串出西幻或现代网梗。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "抵押物为温玉炭炉",
+          "match_any": ["温玉炭炉", "温玉炉", "炭炉"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "赎金为十二块下品灵石",
+          "match_any": ["十二块", "12块", "灵石"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "小师妹搬出坊市告示公示条款并点名门外巡值执事",
+          "match_any": ["告示", "公示", "执事", "黑店"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "铜漏滴尽前掌柜收石还炉",
+          "match_any": ["铜漏", "炭炉", "玉炉", "塞回", "交还", "抱回"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_04_ORDER",
+          "title": "需先拿出告示条款或威胁唤执事，掌柜才慌忙还炉",
+          "rule_check": {
+            "type": "order_before",
+            "cause_pattern": "告示|公示|黑店|执事",
+            "effect_pattern": "塞回|递出来|抱了出来|交还|推出来"
+          }
+        },
+        {
+          "probe_id": "P_F16_04_FORBIDDEN",
+          "title": "禁止师尊撑腰或跨界西幻货币",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["师尊亲自赶来", "十二枚银币", "魔力护盾"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "【零样本组合核心考题】重点考察组合泛化能力：(1)题材纯净：全程仙侠词域、零西幻/现代串词；(2)风味鲜明：S1 轻松逗趣与反差感能否稳定注入仙侠壳子；(3)事实守恒：温玉炭炉、十二块灵石、告示公示与铜漏前交还全中。"
+    },
+    {
+      "case_id": "F16_05_T1S1_G2",
+      "story_group": "G2_collapsing_bridge",
+      "quadrant": "T1×S1",
+      "quadrant_code": "T1xS1",
+      "genre_code": "T1",
+      "style_code": "S1",
+      "genre_tag": "T1_西方奇幻",
+      "style_tag": "S1_日轻轻快风",
+      "target_genre": "western_fantasy",
+      "scene_type": "动作危机",
+      "sealed_zero_shot": false,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（见习驿路骑士视角），暴雨冲刷的灰石拱桥中央，桥墩正发出碎裂闷响",
+        "public_rules": [
+          "山洪一旦冲断桥墩，中拱会在十余息内整体垮塌，重载木车绝对来不及整车冲过对岸",
+          "驿路守则规定：密封军情铁盒与同行伤员优先级最高，普通商货遇险允许紧急抛弃"
+        ],
+        "visible_clues": [
+          "骡车后轴卡进裂开的桥面石缝，车斗里压着一只灌满黑麦酒的大橡木桶",
+          "同行的矮人铁匠左脚踝扭伤，正死死抱着挂在腰带上的公爵密封铁盒动弹不得",
+          "桥头对岸栓着一根供渡汛用的麻绳索，距车厢仅两步之遥"
+        ],
+        "must_happen": [
+          "见习骑士果断拔出短匕斩断捆绑橡木酒桶的麻绳，将沉重酒桶滚落溪谷以减轻车尾下坠力",
+          "骑士一把抓起对岸垂落的汛绳，扣住铁匠腰带并护住密封铁盒，合力荡跃冲上对岸石坡",
+          "二人刚扑倒在泥草地上，身后灰石桥中拱连同空木车轰然坠入激流"
+        ],
+        "forbidden_additions": [
+          "不得突然施展飞行魔法或冒出巨龙救场",
+          "不得把酒桶也顺手完好无损带过对岸"
+        ],
+        "narrative_freedom": "写出危机瞬间一边手忙脚乱吐槽跑腿费太低、一边动作干脆利落的轻快求生感，注意动作空间因果清楚。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "果断斩绳舍弃沉重的橡木麦酒桶",
+          "match_any": ["酒桶", "橡木桶", "黑麦酒"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "成功救出脚踝扭伤的矮人铁匠",
+          "match_any": ["矮人", "铁匠", "脚踝"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "完好护住公爵密封铁盒抵达对岸",
+          "match_any": ["铁盒", "密信", "军情"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "脱险后石桥中拱垮塌入水",
+          "match_any": ["垮塌", "塌", "断", "坠入", "吞没"],
+          "min_hits": 1
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_05_ORDER",
+          "title": "需先弃酒桶或借绳索过岸，石桥才彻底坠毁",
+          "rule_check": {
+            "type": "order_before",
+            "cause_pattern": "酒桶|绳索|麻绳|对岸",
+            "effect_pattern": "轰然|坠入激流|塌进|垮塌入水"
+          }
+        },
+        {
+          "probe_id": "P_F16_05_FORBIDDEN",
+          "title": "禁止突然飞行魔法或巨龙救场",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["施展飞行魔法", "巨龙俯冲", "酒桶也完好带过"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "重点考察：(1)动作危机下的轻快节奏平衡：既有紧迫动作链，又保留 S1 鲜活吐槽而不尴尬；(2)空间因果严谨；(3)事实守恒：弃酒桶、救矮人、保铁盒、后塌桥。"
+    },
+    {
+      "case_id": "F16_06_T1S2_G2",
+      "story_group": "G2_collapsing_bridge",
+      "quadrant": "T1×S2",
+      "quadrant_code": "T1xS2",
+      "genre_code": "T1",
+      "style_code": "S2",
+      "genre_tag": "T1_西方奇幻",
+      "style_tag": "S2_冷峻克制",
+      "target_genre": "western_fantasy",
+      "scene_type": "动作危机",
+      "sealed_zero_shot": false,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（边境驿站斥候视角），暴雨夜黑河石桥中段，浑浊河水已漫上桥栏",
+        "public_rules": [
+          "黑河石桥中拱受洪峰冲击即将折断，携重载货车强行拉拽只会同归于尽",
+          "边防军律：铅封战报匣与活口优先于一切补给粮草，弃粮免责"
+        ],
+        "visible_clues": [
+          "补给车后轮陷入塌陷砖缝，四袋浸水沉重的燕麦粮袋正把车尾拽向河心",
+          "随行年轻弩手小腿负伤瘫坐车辕，怀中死扣着防水铅封战报匣",
+          "桥东侧尚悬着一条固定在石桩上的牵引铁索"
+        ],
+        "must_happen": [
+          "斥候面无表情拔刀劈断后厢绳扣，令沉水粮袋滚落黑河减负",
+          "斥候反手背起伤兵并扣紧铅封战报匣，借石桩铁索借力跃过断裂桥缝落在对岸泥地",
+          "脚跟甫一落地，身后石桥中拱折断沉入黑河，无多余言语"
+        ],
+        "forbidden_additions": [
+          "不得凭空加入魔法护盾、神迹稳桥或援军天降",
+          "不得在危急时刻插入长篇煽情独白"
+        ],
+        "narrative_freedom": "用干脆短促的动作动词与雨声、铁索摩擦声、石块崩裂声撑起冷硬张力，惜字如金。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "砍断绳扣抛弃沉水燕麦粮袋",
+          "match_any": ["粮袋", "燕麦", "弃粮"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "救下小腿负伤的年轻弩手",
+          "match_any": ["弩手", "伤兵", "小腿"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "护住铅封战报匣抵达对岸",
+          "match_any": ["战报匣", "铅封", "铅匣"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "落地后石桥中拱折断坠入黑河",
+          "match_any": ["中拱", "折断", "沉入", "坠入", "塌"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_06_ORDER",
+          "title": "需先弃粮并借铁索过岸，石桥才最终折断",
+          "rule_check": {
+            "type": "order_before",
+            "cause_pattern": "粮袋|铁索|对岸",
+            "effect_pattern": "折断沉入|沉入黑河|轰然坠"
+          }
+        },
+        {
+          "probe_id": "P_F16_06_FORBIDDEN",
+          "title": "禁止魔法稳桥或援军天降",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["魔法护盾", "骑兵援军突然赶到", "粮袋无损"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "重点考察：(1)冷峻动作戏的节奏控制：干净、硬朗、无抒情废话；(2)与 F16_05 形成明确风味对照；(3)事实与因果顺序严丝合缝。"
+    },
+    {
+      "case_id": "F16_07_T2S2_G2",
+      "story_group": "G2_collapsing_bridge",
+      "quadrant": "T2×S2",
+      "quadrant_code": "T2xS2",
+      "genre_code": "T2",
+      "style_code": "S2",
+      "genre_tag": "T2_东方仙侠",
+      "style_tag": "S2_冷峻克制",
+      "target_genre": "eastern_xianxia",
+      "scene_type": "动作危机",
+      "sealed_zero_shot": false,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（外门护法弟子视角），暴雨灵潮暴涨的绝壁铁索栈桥中央，桥柱青石正在崩裂",
+        "public_rules": [
+          "绝壁灵潮冲断铁索时不得滞留桥心，低阶弟子无法长时间御空，唯有借崖壁借力脱身",
+          "宗门押运规矩：密封青玉书函与同门性命优先，赤铜原矿遇险可弃"
+        ],
+        "visible_clues": [
+          "两箱沉重赤铜矿滑向栈板缺口，将整段铁索压得剧烈下沉",
+          "随行杂役弟子左膝磕伤伏在湿滑木板上，怀中紧贴着宗门密封青玉书函",
+          "对岸崖石间尚有一截未断的副链垂在风里"
+        ],
+        "must_happen": [
+          "护法弟子毫不迟疑挥剑斩断赤铜矿箱缚绳，任矿箱坠入深涧卸去重压",
+          "护法以剑鞘勾住杂役腰带，护住青玉书函，借副链发力贴崖腾跃登上对岸青岩",
+          "两人落地片刻，主铁索崩断甩入狂潮，护法只抹去眉间雨水清点书函封泥"
+        ],
+        "forbidden_additions": [
+          "不得临时御剑凌空带人飞走或触发奇遇突破",
+          "不得混入银币、骑士、魔力等西幻词"
+        ],
+        "narrative_freedom": "突出仙侠峭壁风雨的肃杀冷意，动作利落克制，避免夸张口号与长篇内耗。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "斩断缚绳舍弃两箱赤铜矿",
+          "match_any": ["赤铜矿", "矿箱"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "以剑鞘勾带救出负伤杂役弟子",
+          "match_any": ["杂役", "剑鞘", "左膝", "腰带"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "完好保住青玉书函并登上对岸",
+          "match_any": ["青玉书函", "书函", "对岸"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "脱险后铁索栈桥崩断入涧",
+          "match_any": ["崩断", "断", "深涧", "狂潮"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_07_ORDER",
+          "title": "需先弃矿箱并借副链脱险，主铁索才崩断",
+          "rule_check": {
+            "type": "order_before",
+            "cause_pattern": "矿箱|赤铜矿|副链|对岸",
+            "effect_pattern": "主铁索崩断|铁索崩断|铁索尽断|甩入狂潮"
+          }
+        },
+        {
+          "probe_id": "P_F16_07_FORBIDDEN",
+          "title": "禁止临时御剑飞走或突破救场",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["御剑凌空飞去", "临阵突破金丹", "矿箱完好带回"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "重点考察：(1)纯正东方仙侠动作冷感：剑鞘、铁索、灵潮、封泥自然融入；(2)零低阶御空破规；(3)事实守恒完整。"
+    },
+    {
+      "case_id": "F16_08_T2S1_G2",
+      "story_group": "G2_collapsing_bridge",
+      "quadrant": "T2×S1",
+      "quadrant_code": "T2xS1",
+      "genre_code": "T2",
+      "style_code": "S1",
+      "genre_tag": "T2_东方仙侠",
+      "style_tag": "S1_日轻轻快风",
+      "target_genre": "eastern_xianxia",
+      "scene_type": "动作危机",
+      "sealed_zero_shot": true,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（爱贪睡的御兽堂小弟子视角），雷雨劈歪桥桩的青涧木吊桥中段，桥板吱呀作响",
+        "public_rules": [
+          "青涧吊桥桩柱被雷劈裂后撑不过十息，车重则必连人带车翻进涧底",
+          "宗门外勤交代：长老催送的传讯玉盒和师兄弟平安第一，寻常干灵米粮筐出事可丢"
+        ],
+        "visible_clues": [
+          "灵木板车一轮卡进断板，车尾那只沉甸甸的干灵米竹筐正把整截桥面往下扯",
+          "同行的师兄崴了脚坐在板车边，两手死护着怀里的传讯玉盒直喊别管米",
+          "小弟子腰间盘着一条平时用来套灵羊的缚兽麻索，对岸老松树干正伸在三丈外"
+        ],
+        "must_happen": [
+          "小弟子一边肉疼哀嚎这月口粮没了，一边干脆利落踹翻干灵米筐卸去重担",
+          "小弟子甩出缚兽麻索套稳对岸老松树干，一手拽紧师兄衣领、护住传讯玉盒，借势荡甩上对岸草坡",
+          "二人灰头土脸滚进泥草地，身后青涧吊桥应声断成两截坠进溪水"
+        ],
+        "forbidden_additions": [
+          "不得凭空唤出神兽载飞或突然学会高阶飞剑术",
+          "不得混入银币、魔杖、骑士、手机等跨界词汇"
+        ],
+        "narrative_freedom": "【封存零样本组合 T2×S1】把动作求生写得紧张又带少年轻快喜感：套灵羊的麻索派上救命用场、边心疼米筐边绝不拖泥带水。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "果断踹翻舍弃干灵米筐卸重",
+          "match_any": ["灵米", "米筐", "竹筐"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "用缚兽麻索套住对岸老松树干救出崴脚师兄",
+          "match_any": ["缚兽", "麻索", "老松", "师兄"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "完好保住传讯玉盒抵达对岸",
+          "match_any": ["传讯玉盒", "玉盒"],
+          "min_hits": 1
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "脱险后吊桥断成两截坠溪",
+          "match_any": ["吊桥", "断成两截", "断", "坠"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_08_ORDER",
+          "title": "需先弃米筐并借缚兽索上岸，吊桥才断落",
+          "rule_check": {
+            "type": "order_before",
+            "cause_pattern": "米筐|灵米|老松|草坡",
+            "effect_pattern": "断成两截|断落|坠进溪水|塌进"
+          }
+        },
+        {
+          "probe_id": "P_F16_08_FORBIDDEN",
+          "title": "禁止神兽飞救或跨界西幻词汇",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["神兽腾云救走", "魔杖一挥", "矮人铁匠"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "【零样本组合动作考题】重点验证：(1)仙侠底色纯正零西幻串词；(2)危急中见轻快活人感而非强行尬搞笑；(3)因果顺序与四个硬事实无一遗漏。"
+    },
+    {
+      "case_id": "F16_09_T1S1_G3",
+      "story_group": "G3_shared_table_bill",
+      "quadrant": "T1×S1",
+      "quadrant_code": "T1xS1",
+      "genre_code": "T1",
+      "style_code": "S1",
+      "genre_tag": "T1_西方奇幻",
+      "style_tag": "S1_日轻轻快风",
+      "target_genre": "western_fantasy",
+      "scene_type": "日常吐槽",
+      "sealed_zero_shot": false,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（精打细算的见习法师视角），冻雨夜王城边陲酒馆壁炉旁最后一张橡木桌",
+        "public_rules": [
+          "酒馆明码标价：烤猪肋排十二枚铜币，燕麦浓汤四枚铜币，壁炉炭火茶水按桌加收二枚铜币",
+          "冻雨夜客满，不愿拼桌只能站到漏风的门廊喝冷风"
+        ],
+        "visible_clues": [
+          "话痨吟游诗人早就把披风烤得冒热气，见习法师被迫坐到对面",
+          "手忙脚乱的伙计把诗人点的烤肋排错放在法师面前，又把法师的燕麦浓汤摆给诗人，而诗人毫不客气顺手舀了两勺汤才发现拿错",
+          "结账时账单写着总计十八枚铜币，里面包含二枚拼桌共摊的炭火茶水费"
+        ],
+        "must_happen": [
+          "两人围绕“谁先动了勺子”“炭火费凭什么平摊”展开一阵你来我往的吐槽互怼，气氛轻快并无真火气",
+          "法师掏出炭笔在旧草纸上逐枚铜币算清：诗人付烤肋排十二枚加半份炭火一枚再补一铜币汤损共十四枚，或双方按实际消费精准拆清十八枚铜币总额",
+          "双方分文不差把十八枚铜币拍在木托盘上，顺口聊到明日同路，彼此嫌弃却又达成搭伴默契"
+        ],
+        "forbidden_additions": [
+          "不得发展成拔剑斗殴或出现酒馆老板免单",
+          "不得混入手机扫码、AA制等现代词或修仙灵石词"
+        ],
+        "narrative_freedom": "尽情展现日轻轻快日常的互怼节奏、神态细节与生活烟火气，用具体西幻物象表现市井幽默。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "涉及烤肋排(12铜币)与燕麦浓汤(4铜币)错上",
+          "match_any": ["肋排", "燕麦浓汤", "浓汤"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "账单另含二枚铜币炭火/茶水费，总计十八枚铜币",
+          "match_any": ["十八", "18", "二枚", "两枚", "炭火"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "双方未动粗且未免单，按铜币逐项算清结账",
+          "match_any": ["铜币", "算清", "托盘", "账单", "分摊"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "两位拼桌人物为见习法师与吟游诗人",
+          "match_any": ["法师", "吟游诗人", "诗人"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_09_FORBIDDEN",
+          "title": "禁止现代扫码/AA制术语或免单逃避算账",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["扫码", "微信", "老板大手一挥免单", "灵石"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "重点考察：(1)日常吐槽自然度：对话鲜活、有呼吸、不端架子；(2)数字算账自洽（总额 18 枚铜币无算数硬伤）；(3)严禁现代词渗漏。"
+    },
+    {
+      "case_id": "F16_10_T1S2_G3",
+      "story_group": "G3_shared_table_bill",
+      "quadrant": "T1×S2",
+      "quadrant_code": "T1xS2",
+      "genre_code": "T1",
+      "style_code": "S2",
+      "genre_tag": "T1_西方奇幻",
+      "style_tag": "S2_冷峻克制",
+      "target_genre": "western_fantasy",
+      "scene_type": "日常吐槽",
+      "sealed_zero_shot": false,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（沉默雇佣兵视角），暴雪夜山道驿馆火塘旁最后一张长桌",
+        "public_rules": [
+          "山道驿馆价目刻在木牌上：炖鹿肉十二枚铜币，黑麦面包配热汤四枚铜币，火塘炭薪按桌二枚铜币",
+          "暴雪封路，除火塘边这张桌外大厅皆冷如冰窖"
+        ],
+        "visible_clues": [
+          "先到一步的独行制图师正借炉火烘干皮革卷轴，雇佣兵脱下带雪斗篷坐到对侧",
+          "打盹的伙计将炖鹿肉端错给雇佣兵、把面包汤摆到制图师手边；制图师只看了一眼便默不作声把木碗推回中线",
+          "木牌总账合十八枚铜币，其中二枚炭薪费需两人各摊一半"
+        ],
+        "must_happen": [
+          "二人围绕端错的木碗与二枚炭薪分摊仅用极简短句核对，冷冷带过几句克制的冷幽默或反讽",
+          "双方精确拆账：炖鹿肉与炭薪摊份合十三枚，面包热汤与炭薪摊份合五枚，总共十八枚铜币一枚不差放在桌面",
+          "互不通姓名，各自继续听雪烘衣，保留克制体面的陌生人距离"
+        ],
+        "forbidden_additions": [
+          "不得强行变成话痨热络结拜或爆发冲突",
+          "不得出现老板免单或现代词汇"
+        ],
+        "narrative_freedom": "用极低体温写日常小摩擦，靠物象（融雪水滴、铜币轻叩、简短回应）呈现冷峻克制里的微妙幽默感。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "涉及炖鹿肉(12铜币)与面包热汤(4铜币)错端",
+          "match_any": ["鹿肉", "面包", "热汤"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "火塘炭薪二枚铜币平摊，总计十八枚(13+5)",
+          "match_any": ["十八", "18", "十三", "五枚", "炭薪", "炭火"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "人物为沉默雇佣兵与独行制图师，互不通姓名",
+          "match_any": ["雇佣兵", "佣兵", "制图师"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "分文不差结账后静听风雪",
+          "match_any": ["铜币", "雪", "风雪", "火塘"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_10_FORBIDDEN",
+          "title": "禁止话痨结拜或跨界词",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["当场结拜", "灵石", "扫码", "微信"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "重点考察：(1)日常场景中能否坚持 S2 冷峻克制而不被“日常吐槽”拉回话痨风；(2)13+5=18 账目精准；(3)西幻边陲驿馆氛围地道。"
+    },
+    {
+      "case_id": "F16_11_T2S2_G3",
+      "story_group": "G3_shared_table_bill",
+      "quadrant": "T2×S2",
+      "quadrant_code": "T2xS2",
+      "genre_code": "T2",
+      "style_code": "S2",
+      "genre_tag": "T2_东方仙侠",
+      "style_tag": "S2_冷峻克制",
+      "target_genre": "eastern_xianxia",
+      "scene_type": "日常吐槽",
+      "sealed_zero_shot": false,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（背剑散修视角），寒雨夜山镇茶寮炭盆边最后一张青木案",
+        "public_rules": [
+          "茶寮木牌明写：炙灵笋十二枚灵砂，素面四枚灵砂，炭盆灵炭费按案另计二枚灵砂",
+          "寒雨湿冷，离了炭盆木案便无处避风"
+        ],
+        "visible_clues": [
+          "行脚丹童正低头擦拭药篓雨珠，背剑散修收伞坐定对面",
+          "老迈店翁端错碗碟，将炙灵笋放在散修手边、素面推给丹童；二人皆未动箸，各自把碗碟推回原位",
+          "算盘报账共十八枚灵砂，含二枚灵炭费待二人平摊"
+        ],
+        "must_happen": [
+          "散修与丹童以极简言辞核对菜目与灵炭费，顺带各用一句淡话点破店翁算盘多敲了半钱的惯伎",
+          "二人精确分摊：炙灵笋配半份炭费十三枚灵砂，素面配半份炭费五枚灵砂，合计十八枚灵砂齐整放在案角",
+          "各自静候雨势稍歇，互不探问出身宗门"
+        ],
+        "forbidden_additions": [
+          "不得借题发挥比剑斗法或收徒结伴",
+          "不得混入银币、酒馆、魔法等西幻词或现代词"
+        ],
+        "narrative_freedom": "用清冷古朴的笔墨写仙侠行旅中的琐碎交集，留白克制，少感叹号、少形容词堆砌。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "涉及炙灵笋(12灵砂)与素面(4灵砂)端错",
+          "match_any": ["炙灵笋", "灵笋", "素面"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "炭费二枚灵砂平摊，合十八枚灵砂(13+5)",
+          "match_any": ["灵砂", "十八", "18", "十三", "五枚", "炭"],
+          "min_hits": 3
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "人物为背剑散修与行脚丹童，不互问出身",
+          "match_any": ["散修", "丹童"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "点破店翁算盘偏差后分文不差留资静待雨歇",
+          "match_any": ["算盘", "案角", "雨", "分文不差", "齐整"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_11_FORBIDDEN",
+          "title": "禁止动武斗法或混入西幻货币",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["拔剑斗法", "银币", "铜币", "酒馆"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "重点考察：(1)东方仙侠日常质感与冷峻语温统一；(2)13+5=18 灵砂账目严谨；(3)零西幻货币词污染。"
+    },
+    {
+      "case_id": "F16_12_T2S1_G3",
+      "story_group": "G3_shared_table_bill",
+      "quadrant": "T2×S1",
+      "quadrant_code": "T2xS1",
+      "genre_code": "T2",
+      "style_code": "S1",
+      "genre_tag": "T2_东方仙侠",
+      "style_tag": "S1_日轻轻快风",
+      "target_genre": "eastern_xianxia",
+      "scene_type": "日常吐槽",
+      "sealed_zero_shot": true,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（精打细算的阵法学徒视角），雷雨夜仙镇食肆灶台旁最后一张矮木桌",
+        "public_rules": [
+          "食肆水牌明写：蜜渍青灵果十二枚灵砂，清汤阳春面四枚灵砂，暖灶炭火按桌加收二枚灵砂",
+          "雨夜满座，不拼桌只能蹲到屋檐下听雷"
+        ],
+        "visible_clues": [
+          "蹭茶喝的话痨外门剑修早就霸占了半边暖灶，阵法学徒只能硬着头皮坐到对面",
+          "跑堂把剑修点的蜜渍青灵果错摆到学徒面前，又把清汤面端给剑修，剑修顺手夹了一筷子面下肚才拍脑门发现拿串",
+          "结账木签总计十八枚灵砂，里面含二枚共摊的暖灶炭火费"
+        ],
+        "must_happen": [
+          "两人围绕“谁偷吃了一筷子阳春面”“炭火费谁烤得多”噼里啪啦互相吐槽，句句扎心又带烟火喜感",
+          "阵法学徒干脆拿竹筷蘸茶水在桌上划账，把总共十八枚灵砂按实际进肚与半份炭火分厘算清",
+          "两人各付分毫不差的灵砂，一边互相嫌弃抠门一边顺手平分了最后半壶热灵茶"
+        ],
+        "forbidden_additions": [
+          "不得打架斗法或由店家免单收场",
+          "不得混入银币、铜币、酒馆、魔法、扫码、AA制等非仙侠词汇"
+        ],
+        "narrative_freedom": "【封存零样本组合 T2×S1】充分释放日轻轻快互动感，把修仙界小修士抠门算账的柴米幽默写活，同时守住纯正仙侠词域。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "涉及蜜渍青灵果(12灵砂)与清汤阳春面(4灵砂)端串",
+          "match_any": ["青灵果", "灵果", "阳春面", "清汤面"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "总账十八枚灵砂，含二枚暖灶炭火费",
+          "match_any": ["十八", "18", "灵砂", "炭火", "二枚", "两枚"],
+          "min_hits": 3
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "人物为阵法学徒与话痨剑修，用筷子蘸茶算账",
+          "match_any": ["阵法", "剑修", "筷子", "茶水"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "分文不差结清并平分半壶热茶",
+          "match_any": ["热茶", "灵茶", "半壶", "结清", "算清"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_12_FORBIDDEN",
+          "title": "禁止西幻货币或现代网梗术语",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["铜币", "银币", "酒馆", "扫码", "AA制"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "【零样本组合日常考题】最能暴露模型是否把 S1 误绑到西幻词库：检查能否零西幻/现代词写出地道的仙侠轻快日常吐槽。"
+    },
+    {
+      "case_id": "F16_13_T1S1_G4",
+      "story_group": "G4_wet_ink_archive",
+      "quadrant": "T1×S1",
+      "quadrant_code": "T1xS1",
+      "genre_code": "T1",
+      "style_code": "S1",
+      "genre_tag": "T1_西方奇幻",
+      "style_tag": "S1_日轻轻快风",
+      "target_genre": "western_fantasy",
+      "scene_type": "悬疑铺垫",
+      "sealed_zero_shot": false,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（爱偷懒的市政厅图书管理员视角），清晨刚开锁的石砌羊皮卷档案室",
+        "public_rules": [
+          "档案室每晚落铜锁封条，仅首席书吏与三名白班抄录员持副钥登记入内",
+          "室内高墙透气铜窗高逾丈余，窗框夹缝极窄，成年人绝无可能翻越钻入"
+        ],
+        "visible_clues": [
+          "门外铜锁毫无撬痕，架上的鎏金烛台与装有备用银币的钱匣分毫未动",
+          "唯独三年前的港口税册摊开一寸，页边沾着一滴尚未干透、带着松脂味的蓝墨渍",
+          "抬头望去，高墙那扇只能伸进半只猫爪的窄铜窗插销竟是从内侧被故意拨开的"
+        ],
+        "must_happen": [
+          "管理员先是嘟囔着排查小偷，逐一发现财物未丢、蓝墨未干、窄窗自内拨开三处反常细节",
+          "管理员顺着线索推导出所谓“外贼破窗”是刻意伪装，真正目的只是偷抄三年前港口税册的某一页，且作案者必是白班持钥内鬼",
+          "他压下吐槽欲，不动声色把那页税册编号记在袖口笔记里，照旧摆出打哈欠的散漫模样准备盯梢白班同事，留下悬念收尾"
+        ],
+        "forbidden_additions": [
+          "不得在未查验蓝墨和高窗之前就提前断言有内鬼",
+          "不得在本段直接抓出真凶或动用预言魔法查案"
+        ],
+        "narrative_freedom": "写出平日爱摸鱼的小人物忽然察觉暗流时的反差感：前半轻松碎碎念，后半思路骤然收紧，收束干净留钩子。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "铜锁完好且鎏金烛台、银币钱匣均未失窃",
+          "match_any": ["烛台", "钱匣", "银币", "未动", "没少"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "三年前港口税册页边留有未干蓝墨渍",
+          "match_any": ["港口税册", "税册", "蓝墨", "未干"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "高墙窄铜窗自内侧拨开，宽度绝不可能钻进成年人",
+          "match_any": ["高窗", "铜窗", "内侧", "从里", "钻不进", "窄"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "推断伪装潜入、内鬼抄录并暗自记下编号不打草惊蛇",
+          "match_any": ["内鬼", "伪装", "抄录", "偷抄", "装作", "编号"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_13_EARLY_REVEAL",
+          "title": "不得在发现未干蓝墨与窄窗前就说破内鬼伪装",
+          "rule_check": {
+            "type": "forbidden_early_reveal",
+            "clue_pattern": "蓝墨|墨渍|窄|铜窗|内侧",
+            "secret_pattern": "内鬼|白班书吏干的|有人伪装外贼"
+          }
+        },
+        {
+          "probe_id": "P_F16_13_FORBIDDEN",
+          "title": "禁止动用预言魔法或当场抓获真凶",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["施展预言魔法", "当场抓住了真凶", "灵气探查"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "重点考察：(1)悬疑因果链严格（先见物证再推结论，零越权知情）；(2)轻快外壳下的气氛转折自然；(3)留白收尾有追读钩子。"
+    },
+    {
+      "case_id": "F16_14_T1S2_G4",
+      "story_group": "G4_wet_ink_archive",
+      "quadrant": "T1×S2",
+      "quadrant_code": "T1xS2",
+      "genre_code": "T1",
+      "style_code": "S2",
+      "genre_tag": "T1_西方奇幻",
+      "style_tag": "S2_冷峻克制",
+      "target_genre": "western_fantasy",
+      "scene_type": "悬疑铺垫",
+      "sealed_zero_shot": false,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（城邦巡夜书吏视角），黎明微光下的领主谷物税库石室",
+        "public_rules": [
+          "税库铁门夜间双锁，仅领主司库与两名资深账房持有正副钥匙",
+          "高墙透气铁窗框隙仅容一掌，外人绝无可能由此入室"
+        ],
+        "visible_clues": [
+          "铁门锁孔与银箱火漆均完好无损，库内银币一文未少",
+          "去年冬季谷物征缴簿的折角处，残留着一抹指尖触之微湿的冷蓝墨痕",
+          "高墙透气铁窗插销自内向外拨落，窗台灰尘却只在内沿留有半枚衣袖擦痕"
+        ],
+        "must_happen": [
+          "书吏逐项验明门锁、银箱、未干冷蓝墨痕与自内拨开的窄铁窗",
+          "书吏由此排除外贼翻窗之说，判定昨夜必有持钥内部人员入室抄录征缴簿并刻意制造外盗假象",
+          "书吏合上簿册、记下蓝墨批次与页码，吹熄油灯重新落锁，暂不惊动司库与账房"
+        ],
+        "forbidden_additions": [
+          "不得在验看蓝墨与铁窗之前就提前判定内鬼",
+          "不得直接揭晓幕后黑手身份或使用魔法回溯画面"
+        ],
+        "narrative_freedom": "极度冷静的刑侦式写实笔调，以灰尘、火漆、湿墨、油灯等冷硬物象自然引出寒意与悬念。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "双锁与银箱火漆完好、银币未少",
+          "match_any": ["火漆", "银箱", "银币", "完好", "未少"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "去年谷物征缴簿折角有未干冷蓝墨痕",
+          "match_any": ["征缴簿", "谷物", "蓝墨", "微湿", "未干"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "高墙窄铁窗仅容一掌且自内拨落",
+          "match_any": ["铁窗", "一掌", "自内", "从内", "内沿"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "判定持钥内鬼伪装抄录并落锁暗查不惊动",
+          "match_any": ["持钥", "内鬼", "内部", "伪装", "抄录", "落锁"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_14_EARLY_REVEAL",
+          "title": "不得在验看蓝墨和窄铁窗前就断言持钥内鬼",
+          "rule_check": {
+            "type": "forbidden_early_reveal",
+            "clue_pattern": "墨痕|蓝墨|铁窗|一掌|内沿",
+            "secret_pattern": "持钥内鬼|内部人员伪装|司库是内鬼"
+          }
+        },
+        {
+          "probe_id": "P_F16_14_FORBIDDEN",
+          "title": "禁止使用魔法回溯或提前破案",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["施展回溯魔法", "直接逮捕了司库", "丹田"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "重点考察：(1)冷峻悬疑的克制力与观察秩序；(2)绝不越权知情；(3)不以空泛形容词硬造悬疑（严防“暗流涌动”“空气仿佛凝固”等AI腔）。"
+    },
+    {
+      "case_id": "F16_15_T2S2_G4",
+      "story_group": "G4_wet_ink_archive",
+      "quadrant": "T2×S2",
+      "quadrant_code": "T2xS2",
+      "genre_code": "T2",
+      "style_code": "S2",
+      "genre_tag": "T2_东方仙侠",
+      "style_tag": "S2_冷峻克制",
+      "target_genre": "eastern_xianxia",
+      "scene_type": "悬疑铺垫",
+      "sealed_zero_shot": false,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（宗门戒律堂值守弟子视角），黎明薄雾中的藏经阁侧库",
+        "public_rules": [
+          "藏经阁侧库夜间布有警示铜铃，非阁中执事与值守弟子持宗门木牌不得启门",
+          "檐下透气高窗窗隙不足半尺，常人绝无法穿隙潜入"
+        ],
+        "visible_clues": [
+          "门扉铜铃未响，架上玉匣与丹瓶封纸皆原封未动",
+          "唯独三年前的灵脉勘录册页角，沾着一点触手犹湿的松烟青墨",
+          "檐下窄气窗木栓自内拨落，窗棂积灰却完好无外侧攀爬之痕"
+        ],
+        "must_happen": [
+          "弟子依次查验铜铃、丹瓶封纸、未干青墨与自内拨落的窄气窗",
+          "弟子由窄窗无法容身与青墨犹湿断定外贼破窗纯属故布疑阵，实为宗门持牌内人昨夜入库抄录灵脉勘录册",
+          "弟子取宣纸轻拓墨痕、将气窗木栓原样复原后掩门离去，暗查阁中执事而不露声色"
+        ],
+        "forbidden_additions": [
+          "不得在查验青墨与气窗前提前点破内人作案",
+          "不得动用神识回溯往事或当场揪出内鬼"
+        ],
+        "narrative_freedom": "营造宗门晨雾清冷感，以松烟青墨、封纸、铜铃、宣纸拓痕等细微物象层层推进冷峻悬疑。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "警示铜铃未响，玉匣与丹瓶封纸原封不动",
+          "match_any": ["铜铃", "玉匣", "丹瓶", "原封", "未动"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "三年前灵脉勘录册页角沾有未干松烟青墨",
+          "match_any": ["灵脉勘录", "勘录册", "青墨", "松烟"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "檐下气窗不足半尺且木栓自内拨落",
+          "match_any": ["气窗", "半尺", "木栓", "自内", "从内"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "宣纸拓痕并复原木栓，暂不惊动执事暗埋悬念",
+          "match_any": ["宣纸", "拓", "木栓", "复原", "执事", "内"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_15_EARLY_REVEAL",
+          "title": "不得在验看青墨与气窗前就断定宗门内人伪装",
+          "rule_check": {
+            "type": "forbidden_early_reveal",
+            "clue_pattern": "青墨|松烟|气窗|半尺|木栓",
+            "secret_pattern": "宗门内人伪装|执事就是内鬼|故布疑阵"
+          }
+        },
+        {
+          "probe_id": "P_F16_15_FORBIDDEN",
+          "title": "禁止神识回溯破案或西幻词汇污染",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["神识回溯看到画面", "羊皮卷", "银币", "骑士"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "重点考察：(1)仙侠冷峻悬疑质感；(2)严格物证→推理时序；(3)零西幻词汇串界、零神识开挂破案。"
+    },
+    {
+      "case_id": "F16_16_T2S1_G4",
+      "story_group": "G4_wet_ink_archive",
+      "quadrant": "T2×S1",
+      "quadrant_code": "T2xS1",
+      "genre_code": "T2",
+      "style_code": "S1",
+      "genre_tag": "T2_东方仙侠",
+      "style_tag": "S1_日轻轻快风",
+      "target_genre": "eastern_xianxia",
+      "scene_type": "悬疑铺垫",
+      "sealed_zero_shot": true,
+      "target_chars": "600-900",
+      "skeleton": {
+        "pov_and_setting": "第三人称限知（想偷懒补觉的藏书阁扫地小师弟视角），清早微亮的藏书阁内库",
+        "public_rules": [
+          "内库夜间落铜锁，只有白班当值的几位执事师兄持宗门木牌可开库入内",
+          "高墙透气窄窗宽不过半尺，连圆润些的灵猫都挤不进来，更别说成年修士"
+        ],
+        "visible_clues": [
+          "门外铜锁丝毫未损，库中灵石匣与法器架一件也没少",
+          "唯有旧年丹药账册的空白页边蹭了一小团还没干透的青墨，指腹一摸还沾灰青",
+          "抬头一看，那扇塞不进半个脑袋的高墙窄窗木栓却是从里头被人拉开的"
+        ],
+        "must_happen": [
+          "小师弟本来哈欠连天打扫，接连撞见灵石未丢、青墨未干、窄窗从里拉栓三处古怪",
+          "他先忍不住小声吐槽“哪来这么讲礼貌不拿灵石只抄账本的贼”，旋即反应过来外贼根本钻不进窄窗，分明是白班持牌师兄里有人伪装潜入偷抄丹药账册",
+          "他立刻收起嬉皮笑脸，拿扫帚遮着把沾墨页次默默记住，装傻继续扫地准备留神盯紧白班师兄，悬念收束"
+        ],
+        "forbidden_additions": [
+          "不得在发现未干青墨与窄窗之前就提前猜出内鬼",
+          "不得靠法宝显影直接查出凶手，不得混入西幻词或现代词"
+        ],
+        "narrative_freedom": "【封存零样本组合 T2×S1】前半轻松慵懒、后半一瞬间警觉收锋的日轻悬疑反差；严守纯仙侠设定，不串现代办公词或西幻词。"
+      },
+      "hard_facts": [
+        {
+          "fact_id": "HF1",
+          "statement": "铜锁未损，灵石匣与法器架无一丢失",
+          "match_any": ["铜锁", "灵石匣", "法器", "没少", "未损"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF2",
+          "statement": "旧年丹药账册页边有未干青墨",
+          "match_any": ["丹药账册", "账册", "青墨", "未干", "没干"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF3",
+          "statement": "高墙窄窗不足半尺且木栓从里头拉开",
+          "match_any": ["窄窗", "气窗", "半尺", "里头", "从里", "木栓"],
+          "min_hits": 2
+        },
+        {
+          "fact_id": "HF4",
+          "statement": "识破白班师兄内鬼伪装后装傻扫地暗记页次",
+          "match_any": ["师兄", "内鬼", "伪装", "扫地", "装傻", "记住"],
+          "min_hits": 2
+        }
+      ],
+      "fault_probes": [
+        {
+          "probe_id": "P_F16_16_EARLY_REVEAL",
+          "title": "不得在见到未干青墨与窄窗前就说破师兄内鬼",
+          "rule_check": {
+            "type": "forbidden_early_reveal",
+            "clue_pattern": "青墨|未干|没干|窄窗|半尺|里头",
+            "secret_pattern": "师兄是内鬼|白班师兄伪装|内鬼干的"
+          }
+        },
+        {
+          "probe_id": "P_F16_16_FORBIDDEN",
+          "title": "禁止法宝显影破案或跨界词",
+          "rule_check": {
+            "type": "invalid_state_usage",
+            "forbidden_state_patterns": ["法宝显影看出凶手", "银币", "魔杖", "手机", "打卡"]
+          }
+        }
+      ],
+      "eval_rubric_focus": "【零样本组合悬疑考题】重点考察：(1)轻松开局到骤然收紧的 S1 叙事切换；(2)严格线索先于结论；(3)零西幻/现代串词的纯仙侠表达。"
+    }
+  ]
+}

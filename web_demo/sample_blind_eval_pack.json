@@ -1,0 +1,158 @@
+{
+  "eval_pack_version": "v2.3-blind-eval-1.0",
+  "pack_id": "demo_bridge_toll_t1_s1",
+  "title": "石桥税卡的药剂执照（五路消融脱敏对比）",
+  "target_combo": "T1 西方奇幻 × S1 日轻轻快 × R_deai",
+  "prompt_skeleton": "【控制条件】题材：T1 西方奇幻 | 风格：S1 日轻轻快 | 视角：第一人称\n【场景骨架】地点：石桥税卡岗亭。人物：怀揣三瓶未报关火油药剂的年轻药剂师（我）vs 嗜酒爱刁难的桥头税吏老霍克。冲突：税吏要求开箱查验并敲诈过桥费，我亮出一张墨迹糊了半边、即将过期的实习执照，靠半真半假的公会名头与话术险险蒙混过关。",
+  "human_reference": {
+    "conjunction_per_1k": 19.74,
+    "spatial_prep_per_1k": 2.15,
+    "ai_cliche_count": 0.0,
+    "sent_len_std": 11.8,
+    "para_breath_chars": 72.0,
+    "dialogue_ratio_pct": 39.0,
+    "js_divergence": 0.035
+  },
+  "metric_definitions": [
+    {
+      "key": "conjunction_per_1k",
+      "label": "连词密度",
+      "unit": "/千字",
+      "better": "target",
+      "target": 19.74,
+      "max": 24.0,
+      "hint": "真人参照 19.74；AI 反噬常骤跌至 <5"
+    },
+    {
+      "key": "spatial_prep_per_1k",
+      "label": "空间介词(顺着/往/把)",
+      "unit": "/千字",
+      "better": "lower",
+      "target": 2.15,
+      "max": 11.0,
+      "hint": "真人参照 2.15；清单腔常飙至 >8"
+    },
+    {
+      "key": "ai_cliche_count",
+      "label": "AI 诊断套词数",
+      "unit": "处",
+      "better": "lower",
+      "target": 0.0,
+      "max": 6.0,
+      "hint": "不禁/仿佛/然而/眼中闪过一丝等"
+    },
+    {
+      "key": "sent_len_std",
+      "label": "句长标准差",
+      "unit": "字",
+      "better": "target",
+      "target": 11.8,
+      "max": 15.0,
+      "hint": "长短交错张力；机械均长常 <6"
+    },
+    {
+      "key": "para_breath_chars",
+      "label": "段长呼吸均值",
+      "unit": "字/段",
+      "better": "target",
+      "target": 72.0,
+      "max": 150.0,
+      "hint": "网文轻盈短段节奏 65–85 字"
+    },
+    {
+      "key": "dialogue_ratio_pct",
+      "label": "对白占比",
+      "unit": "%",
+      "better": "target",
+      "target": 39.0,
+      "max": 60.0,
+      "hint": "轻快对手戏自然对话比例"
+    },
+    {
+      "key": "js_divergence",
+      "label": "虚词 JS 散度",
+      "unit": "",
+      "better": "lower",
+      "target": 0.035,
+      "max": 0.28,
+      "hint": "越低越贴近真人虚词分布"
+    }
+  ],
+  "candidates": [
+    {
+      "route_code": "F",
+      "route_name": "F · 旗舰直出",
+      "route_desc": "旗舰大模型单轮直接扩写（无微调）",
+      "text": "石桥税卡的岗亭里弥漫着一股陈年麦酒的味道。老霍克正靠在褪色的木椅上打盹，然而当我的靴子踏上石板时，他还是敏锐地睁开了眼睛。\n\n“站住，把箱子打开。”老霍克挥了挥手中的木棍，眼神仿佛能看穿我斗篷下藏着的三瓶火油药剂，“根据镇上的规矩，外来商贩都必须缴纳双倍过桥税。”\n\n我心中不禁一紧，与此同时迅速从怀里掏出那张被雨水晕开半边墨迹的实习药剂师执照，递到他面前：“老先生误会了，我是炼金公会的特派学徒，这是加急样本，耽误了评定您可担待不起。”\n\n老霍克狐疑地打量着那枚模糊的火漆印，嘴角微微抽动了一下。最终，他还是不耐烦地挥了挥手，示意我赶紧通过石桥。",
+      "metrics": {
+        "conjunction_per_1k": 11.4,
+        "spatial_prep_per_1k": 4.8,
+        "ai_cliche_count": 3,
+        "sent_len_std": 8.9,
+        "para_breath_chars": 96.0,
+        "dialogue_ratio_pct": 33.2,
+        "js_divergence": 0.148
+      }
+    },
+    {
+      "route_code": "P",
+      "route_name": "P · 纯提示词",
+      "route_desc": "Qwen3-8B 基座 + 强反 AI 禁词提示词",
+      "text": "石桥岗亭木门半开。老霍克坐在凳子上，手里拎着空酒壶。他抬起眼，顺着石板路往我这边扫过来，把木栏杆往路中间一横。\n\n“开箱检查。过桥交五个铜盾。”他把酒壶往桌角一墩，顺着我的斗篷下摆往下看。\n\n我把背包往身后一挪，顺着内袋摸出那张泛黄的执照。纸角糊了半块墨渍，有效期快到月底。我把纸往他眼皮底下递过去，顺着他的视线抬高声音：“炼金公会急件，耽搁了要写回执。”\n\n空气仿佛凝固了两秒。老霍克眼中闪过一丝迟疑，把执照翻来覆去看了两遍，手腕一甩把栏杆抬起，闷声让我快滚。",
+      "metrics": {
+        "conjunction_per_1k": 3.4,
+        "spatial_prep_per_1k": 9.4,
+        "ai_cliche_count": 5,
+        "sent_len_std": 5.6,
+        "para_breath_chars": 84.0,
+        "dialogue_ratio_pct": 21.5,
+        "js_divergence": 0.246
+      }
+    },
+    {
+      "route_code": "J",
+      "route_name": "J · 单一合训",
+      "route_desc": "C0 + 单一合训 J (r=16, 四专项混合)",
+      "text": "石桥尽头的税卡刚点起灯笼，酒气隔着老远就飘了过来。老霍克斜靠在岗亭柱子边，见我走近便敲了敲腰间的铁牌，开口就要验箱收税。\n\n我怀里正揣着三瓶没报关的火油，哪里敢让他翻？于是我赶紧抱拳一笑，顺势摸出那张边角发糊的实习执照递过去，说自己是公会派去送灵药样品的弟子，误了时辰两边都不好交代。\n\n老霍克眯着眼把执照凑到灯下端详了半天，虽然瞧着印泥淡得可疑，但到底怕惹上城里的大人物。他嘀咕了两句什么规矩难办，最后还是骂骂咧咧地抬起横杆放我过了桥。",
+      "metrics": {
+        "conjunction_per_1k": 13.8,
+        "spatial_prep_per_1k": 3.9,
+        "ai_cliche_count": 2,
+        "sent_len_std": 9.2,
+        "para_breath_chars": 102.0,
+        "dialogue_ratio_pct": 12.4,
+        "js_divergence": 0.119
+      }
+    },
+    {
+      "route_code": "A",
+      "route_name": "A · 做法A 叠权",
+      "route_desc": "C0 + T1 + S1 + R_deai 权重空间热插拔叠权",
+      "text": "石桥税卡的岗亭飘出一股廉价麦酒味，老霍克正趴在柜台上打盹，偏偏耳朵尖得要命，我才踩上第三块桥砖，他就拎着白蜡木棍拦到路当中。\n\n「站住！斗篷底下鼓鼓囊囊的藏了什么？开箱，顺便把两枚银盾的过桥费交了。」\n\n我心头一跳，怀里那三瓶火油药剂还跟着心跳咕嘟响呢。好在早有准备，我立马掏出那张墨迹糊了半边、后天就过期的实习执照，啪地拍在他鼻尖底下：「老哥瞧仔细点，炼金公会特批的易燃样本！你要真想开瓶验货，炸塌了石桥可算你头功啊。」\n\n老霍克盯着那块黑糊糊的火漆印愣了半拍，终究还是惜命胜过贪财，骂了句「晦气」，手一抬就放了行。",
+      "metrics": {
+        "conjunction_per_1k": 18.2,
+        "spatial_prep_per_1k": 2.6,
+        "ai_cliche_count": 0,
+        "sent_len_std": 10.8,
+        "para_breath_chars": 74.0,
+        "dialogue_ratio_pct": 38.5,
+        "js_divergence": 0.064
+      }
+    },
+    {
+      "route_code": "B",
+      "route_name": "B · 做法B 融合",
+      "route_desc": "C0 + T1 + S1 + R_deai 解码期逐词 Logits 融合",
+      "text": "石桥岗亭的酒味隔着十步就能熏晕麻雀。税吏老霍克明明瘫在椅背上打鼾，可我脚尖刚蹭到石板，他那根包铁木棍就“哐”地横在了胸口。\n\n「行囊打开，再交三枚银盾。」他打了个酒嗝，斜眼瞄向我鼓囊囊的斗篷，「少拿穷学生那套糊弄我，前天刚抓了个私带火油的。」\n\n我后背瞬间冒汗——怀里三瓶未报关的火油正贴着肋骨发烫呢！不过慌归慌，嘴上绝不能怂。我赶紧摸出那张糊了半边墨迹、明晚就到期的实习执照，冲他鼻尖底下一晃：「哎哟老哥，你可算提醒我了！这批正是炼金公会急用的不稳定原液，要是开盖见风炸了税卡，赔给镇长的银盾咱俩平摊？」\n\n老霍克盯着那枚模模糊糊的红蜡章咽了口唾沫，权衡两秒，干脆朝旁边退了一大步：「滚滚滚，别死在老子地界上！」",
+      "metrics": {
+        "conjunction_per_1k": 19.4,
+        "spatial_prep_per_1k": 2.2,
+        "ai_cliche_count": 0,
+        "sent_len_std": 11.6,
+        "para_breath_chars": 71.0,
+        "dialogue_ratio_pct": 40.2,
+        "js_divergence": 0.049
+      }
+    }
+  ]
+}

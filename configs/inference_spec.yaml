@@ -1,0 +1,51 @@
+# T02 统一训练/推理接口与评测口径规范 (inference_spec.yaml)
+# 依据项目计划书 v2.2 §2.3 / §4.1 / §4.4 / §6.3 锁定；正式冻结后严禁静默修改
+
+spec_version: "2.2-t02-v1"
+template_version: "v2.2-neutral-skeleton-1.0"
+response_separator: "\n\n### 正文开始\n"
+
+base_model:
+  hf_id: "Qwen/Qwen3-8B-Base"
+  revision_sha: "49e3418fbbbca6ecbdf9608b4d22e5a407081db4"   # 2026-12-28 T02 免费 T4 实测锁定
+  tokenizer_class: "Qwen2Tokenizer"
+  vocab_size: 151669
+  eos_token_id: 151643
+  pad_token_id: 151643
+  quantization_cloud_train: "4bit-nf4-double-quant"
+  quantization_local_gguf: "Q4_K_M"
+  max_seq_length_train: 3072             # 基于 T06 T4 10.44GB 实测余量安全上探至 3072
+  max_seq_length_infer: 4096
+
+decoding_defaults:
+  # P / J / A / B 在技术对照实验(T15/T17)中严格共享同一套解码与随机种子
+  do_sample: true
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 40
+  repetition_penalty: 1.08
+  max_new_tokens: 900                    # 中文约 1,000–1,400 字单段控长防退化
+  target_segment_chars: [1000, 1500]
+  seed_base: 42
+  stop_strings:
+    - "### 骨架"
+    - "【控制条件】"
+
+deterministic_regression:
+  # 用于 T09 做法 A 装卸复原测试 & T13 做法 B 数值验算（关闭随机采样）
+  do_sample: false
+  temperature: 0.0
+  max_new_tokens: 128
+
+latency_and_go_nogo_thresholds:
+  # v2.2 §4.4：先在 E02 写下做法 B 可接受的每千字等待上限，再谈是否用于日常写作
+  practice_b_max_wait_sec_per_1k_chars_cloud_t4: 90
+  practice_b_max_wait_sec_per_1k_chars_local_4060: 120
+  # v2.2 §6.3：阶段一商业试写留存门槛（配对新题对照）
+  min_human_time_reduction_pct: 20.0
+  require_completion_rate_ge_baseline: true
+  require_major_error_rate_le_baseline: true
+  require_blind_preference_ge_neutral: true
+  # v2.2 §6.2：商业配对单场预算（可根据开工第 1 天基线实测校准）
+  paired_writing_budget_minutes_per_scene: 20
+  paired_writing_max_retries: 1

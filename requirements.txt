@@ -1,0 +1,9 @@
+# Core local CPU metrics dashboard & evaluation pipeline (pure stdlib + jieba)
+jieba>=0.42.1
+
+# Optional: Cloud GPU training (train_lora/) & Method B PEFT logits fusion (hotswap_engine/logits_fusion_engine.py)
+# torch>=2.4.0
+# transformers>=4.51.0
+# peft>=0.15.0
+# bitsandbytes>=0.45.0
+# accelerate>=1.0.0

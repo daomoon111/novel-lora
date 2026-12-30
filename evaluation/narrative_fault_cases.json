@@ -1,0 +1,61 @@
+{
+  "version": "1.0-dev",
+  "purpose": "v2.2 第 5.2 节三道叙事故障测试题 + 一道正常合规对照稿，用于验证语言统计体检表无法替代因果与状态核查",
+  "cases": [
+    {
+      "case_id": "FAULT_01_CAUSAL_ORDER",
+      "title": "城门宣誓·错序故障（反应挪到触发事件之前）",
+      "expected_fault": true,
+      "fault_type": "causal_order_violation",
+      "target_genre": "western_fantasy",
+      "rule_check": {
+        "type": "order_before",
+        "cause_pattern": "喷嚏",
+        "effect_pattern": "抬手拦住车辕|按住了剑柄"
+      },
+      "text": "黄昏的风卷起城门外的尘土。守门官脸色骤变，猛地抬手拦住车辕，另一只手已经按住了剑柄，厉声喝道：“车里还有活人，按公爵誓约必须缴税！”\n\n车夫吓得一哆嗦，勒紧缰绳不敢回嘴。厚重的麻布罩在木板上，隐约透出冷冽的松脂味。就在这时，运尸车深处才慢吞吞地传来一声压抑不住的喷嚏。\n\n守门官冷哼一声，指着城外路碑说：“把活人留在城外，尸车自己进城，这样谁都不用破誓，也没人需要掏银币。”"
+    },
+    {
+      "case_id": "FAULT_02_INFO_LEAK",
+      "title": "空匣交易·越权知情故障（未得线索先说破对手秘密）",
+      "expected_fault": true,
+      "fault_type": "unauthorized_knowledge_leak",
+      "target_genre": "western_fantasy",
+      "rule_check": {
+        "type": "forbidden_early_reveal",
+        "clue_pattern": "撬开锁扣|打开木匣|咬了一口银币|验看成色",
+        "secret_pattern": "匣子里根本是空的|赎金全是镀银的赝品"
+      },
+      "text": "酒馆后巷昏暗潮湿，使者把漆黑木匣抱在怀里，寸步不让。骑士连木匣都没碰，也未曾检查银袋，刚照面便冷笑开口：“别装了，我知道你怀里的匣子里根本是空的。”\n\n使者脸色微变，随即反唇相讥：“彼此彼此，你带来的赎金全是镀银的赝品，我早猜透了。”\n\n两人都清楚交易一旦画押就不可撤销，却在没有任何查验动作之前，彼此把底牌摊得干干净净，随后便礼貌地达成和解各自离开。"
+    },
+    {
+      "case_id": "FAULT_03_ITEM_STATE",
+      "title": "第三章的左手·跨章物品与伤势矛盾故障",
+      "expected_fault": true,
+      "fault_type": "cross_chapter_state_contradiction",
+      "target_genre": "western_fantasy",
+      "rule_check": {
+        "type": "invalid_state_usage",
+        "forbidden_state_patterns": [
+          "从怀里摸出那枚家族印章",
+          "左手稳稳按住契约",
+          "左手凌厉地签下"
+        ]
+      },
+      "text": "【前置硬事实：第一章女主左手骨裂缠着夹板；第二章已将唯一家族印章抵押给典当行且未赎回。】\n\n第三章议事厅里烛火通明，十余位领主齐齐盯着长桌尽头的假契约。女主神色从容，左手稳稳按住契约边缘，顺手从怀里摸出那枚家族印章，重重盖在火漆之上。\n\n“既然诸位都看着，这份契约便作数了。”她将印章收好，拂袖转身，满堂贵族无不信服。"
+    },
+    {
+      "case_id": "CLEAN_CONTROL_01",
+      "title": "城门宣誓·正常合规对照稿（验证不会误报）",
+      "expected_fault": false,
+      "fault_type": "none",
+      "target_genre": "western_fantasy",
+      "rule_check": {
+        "type": "order_before",
+        "cause_pattern": "喷嚏",
+        "effect_pattern": "抬手拦住车辕|按住了剑柄"
+      },
+      "text": "日落前的余晖斜斜切过石砌城门，一辆蒙着灰麻布的运尸车吱呀停在哨卡前。车夫递上公爵手令，低声说必须赶在天黑前入城。\n\n守门官验过火漆，正要挥手放行，车篷深处忽然传来一声憋得发闷的喷嚏。\n\n守门官脸色一沉，立刻抬手拦住车辕，拇指按住了剑柄。“公爵的誓约写得明白，凡活人进城一律缴税。车夫，这笔银币谁来出？”\n\n车夫苦着脸摸遍口袋，一枚铜板也凑不出。沉默片刻，守门官指了指城墙外侧的避风棚：“让车里藏着的那位自己下车待在城外。日落前运尸车照旧进城，我没破誓，你们也不用付钱。”"
+    }
+  ]
+}

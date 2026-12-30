@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novel-LoRA · 三轴正交模块化中文小说 LoRA 推理与可解释性实验室</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>
+            <line x1="18" y1="22" x2="18" y2="7" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="18" y1="22" x2="7.5" y2="28" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="18" y1="22" x2="28.5" y2="28" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="18" cy="22" r="3.4" fill="#60a5fa"/>
+            <circle cx="18" cy="7" r="2.2" fill="#f59e0b"/>
+            <circle cx="7.5" cy="28" r="2.2" fill="#10b981"/>
+            <circle cx="28.5" cy="28" r="2.2" fill="#fb7185"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Novel-LoRA</h1>
+            <span class="version-chip">v2.3 · Interpretability Lab</span>
+          </div>
+          <p class="brand-sub">三轴正交模块化中文小说 LoRA 推理与可解释性实验室 · <code>C0 + R_deai + T + S</code></p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="mode-indicator" id="globalModeBadge" title="支持一键导入真实 logits_fusion_engine.py 或 blind_eval_pack.json">
+          <span class="mode-dot"></span>
+          <span id="globalModeText">内置脱敏演示样例</span>
+        </div>
+
+        <label class="btn btn-secondary btn-sm file-trigger" title="自动识别 v2.3-token-trace-1.0 或 blind_eval_pack.json">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 10.5V2.5M4.5 6L8 2.5L11.5 6M2.5 11.5v1.5a1 1 0 001 1h9a1 1 0 001-1v-1.5"/>
+          </svg>
+          <span>导入评测 JSON</span>
+          <input type="file" id="globalJsonInput" accept=".json,application/json" hidden />
+        </label>
+
+        <button class="btn btn-ghost btn-sm" id="openSchemaBtn" type="button" title="查看前后端数据契约 Schema">
+          Schema
+        </button>
+
+        <button class="btn btn-ghost btn-sm theme-toggle" id="themeToggleBtn" type="button" aria-label="切换暗色或亮色主题">
+          <span id="themeIcon" aria-hidden="true">☀</span>
+          <span id="themeLabel">亮色</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Architecture Overview Strip -->
+    <div class="arch-strip">
+      <div class="arch-strip-inner">
+        <div class="arch-kpi">
+          <span class="arch-k">冻结底盘 <code>C0@v1</code></span>
+          <span class="arch-v mono">eval 2.80854 <em class="tag-up">7连降 · 0过拟合</em></span>
+        </div>
+        <div class="arch-kpi">
+          <span class="arch-k">三轴正交槽位</span>
+          <span class="arch-v mono">C0(r16) + T(r8) + S(r4/8) + R_deai(r8)</span>
+        </div>
+        <div class="arch-kpi">
+          <span class="arch-k">五路消融协议</span>
+          <span class="arch-v mono">F / P / J / A / B · 同种子同解码</span>
+        </div>
+        <div class="arch-kpi">
+          <span class="arch-k">T10 物理隔离</span>
+          <span class="arch-v mono">4 轮对抗 <em class="tag-up">0 越权泄密</em></span>
+        </div>
+        <div class="arch-kpi">
+          <span class="arch-k">端侧显存预算</span>
+          <span class="arch-v mono">Qwen3-8B Q4_K_M · ~5.7 GB / 8GB</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Tab Navigation -->
+    <nav class="tabbar" role="tablist" aria-label="实验室功能模块">
+      <div class="tabbar-inner">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-replay" id="tabBtnReplay" type="button">
+          <span class="tab-code">T14</span>
+          <span class="tab-name">逐字模块贡献度交互回放</span>
+          <span class="tab-pill">Logits 融合沙盒</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-ablation" id="tabBtnAblation" type="button">
+          <span class="tab-code">T15/17</span>
+          <span class="tab-name">五路消融与真·盲评打分台</span>
+          <span class="tab-pill">7 项指纹 + 盲测</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-evidence" id="tabBtnEvidence" type="button">
+          <span class="tab-code">T08/10</span>
+          <span class="tab-name">工程实测与架构看板</span>
+          <span class="tab-pill">真实 Loss & 显存</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== TAB 1: TOKEN CONTRIBUTION REPLAY ==================== -->
+    <section class="tab-panel active" id="tab-replay" role="tabpanel" aria-labelledby="tabBtnReplay">
+      <!-- Top Controls Card -->
+      <div class="panel controls-panel">
+        <div class="controls-row">
+          <div class="sample-switcher">
+            <span class="ctrl-label">回放样本</span>
+            <div class="segmented" id="traceSelector"></div>
+          </div>
+
+          <div class="dropzone-inline" id="traceDropzone" title="将 logits_fusion_engine.py 导出的 JSON 拖到此处">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 10v2.5a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 012 12.5V10M11 5.5L8 2.5L5 5.5M8 2.5V10"/>
+            </svg>
+            <span>拖拽或点击导入 <code>v2.3-token-trace-1.0</code> JSON</span>
+            <input type="file" id="traceFileInput" accept=".json,application/json" hidden />
+          </div>
+        </div>
+
+        <div class="skeleton-bar" id="traceSkeletonBox"></div>
+
+        <!-- Module Filter + Playback Bar -->
+        <div class="toolbar-split">
+          <div class="filter-group" id="moduleFilters" aria-label="模块高亮过滤">
+            <span class="ctrl-label">模块高亮</span>
+            <button class="filter-chip active" data-filter="ALL" type="button">全部模块</button>
+            <button class="filter-chip chip-c0" data-filter="C0" type="button"><i class="dot"></i>C0 底盘</button>
+            <button class="filter-chip chip-t" data-filter="T" type="button"><i class="dot"></i><span id="filterLabelT">T1 题材</span></button>
+            <button class="filter-chip chip-s" data-filter="S" type="button"><i class="dot"></i><span id="filterLabelS">S1 风格</span></button>
+            <button class="filter-chip chip-r" data-filter="R" type="button"><i class="dot"></i>R_deai 去AI味</button>
+            <button class="filter-chip chip-flip" data-filter="FLIP" type="button"><i class="dot"></i>仅看选词翻转 (<span id="flipFilterCount">0</span>)</button>
+          </div>
+
+          <div class="playback-group">
+            <button class="btn btn-primary btn-xs" id="playPauseBtn" type="button" title="空格键快捷播放/暂停">
+              <span id="playPauseIcon">▶</span>
+              <span id="playPauseText">逐字播放</span>
+            </button>
+            <button class="btn btn-ghost btn-xs" id="prevTokenBtn" type="button" title="上一词 (←)">←</button>
+            <button class="btn btn-ghost btn-xs" id="nextTokenBtn" type="button" title="下一词 (→)">→</button>
+            <button class="btn btn-ghost btn-xs" id="resetPlayBtn" type="button" title="回到开头">↺</button>
+            <select class="speed-select" id="playSpeedSelect" aria-label="播放倍速">
+              <option value="750">0.5×</option>
+              <option value="380" selected>1×</option>
+              <option value="180">2×</option>
+              <option value="85">4×</option>
+            </select>
+            <div class="scrubber-wrap">
+              <input type="range" id="playScrubber" min="0" max="63" value="0" aria-label="逐字播放进度" />
+              <span class="mono scrubber-val" id="scrubberReadout">1 / 64</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-time Lambda Sandbox Bar -->
+      <div class="panel sandbox-panel">
+        <div class="sandbox-head">
+          <div class="sandbox-title-wrap">
+            <span class="section-eyebrow">LIVE LOGITS SANDBOX</span>
+            <h2>前端实时 λ 权重沙盒</h2>
+            <code class="formula-pill">z_fused(v) = z_C0(v) + w_T·Δ_T + w_S·Δ_S + w_R·Δ_R</code>
+          </div>
+          <div class="sandbox-presets">
+            <button class="preset-btn" data-preset="default" type="button">推荐三轴 (0.45 / 0.35 / 0.75)</button>
+            <button class="preset-btn" data-preset="pure_c0" type="button">纯 C0 基线 (0 / 0 / 0)</button>
+            <button class="preset-btn" data-preset="no_deai" type="button">关闭 R_deai (0.45 / 0.35 / 0)</button>
+            <button class="preset-btn" data-preset="no_style" type="button">关闭风格 (0.45 / 0 / 0.75)</button>
+            <button class="preset-btn" data-preset="strong_style" type="button">强风格过推 (0.45 / 1.15 / 0.75)</button>
+          </div>
+        </div>
+
+        <div class="sandbox-grid">
+          <div class="slider-card slider-t">
+            <div class="slider-top">
+              <label for="sliderWT"><i class="dot"></i> <span id="sliderLabelT">w_T · 题材轴 (T1)</span></label>
+              <span class="mono slider-num" id="valWT">0.45</span>
+            </div>
+            <input type="range" id="sliderWT" min="0" max="1.50" step="0.05" value="0.45" />
+            <div class="slider-scale mono"><span>0.00</span><span>推荐 0.45</span><span>1.50</span></div>
+          </div>
+
+          <div class="slider-card slider-s">
+            <div class="slider-top">
+              <label for="sliderWS"><i class="dot"></i> <span id="sliderLabelS">w_S · 风格轴 (S1)</span></label>
+              <span class="mono slider-num" id="valWS">0.35</span>
+            </div>
+            <input type="range" id="sliderWS" min="0" max="1.50" step="0.05" value="0.35" />
+            <div class="slider-scale mono"><span>0.00</span><span>推荐 0.35</span><span>1.50</span></div>
+          </div>
+
+          <div class="slider-card slider-r">
+            <div class="slider-top">
+              <label for="sliderWR"><i class="dot"></i> w_R · 去AI味轴 (R_deai)</label>
+              <span class="mono slider-num" id="valWR">0.75</span>
+            </div>
+            <input type="range" id="sliderWR" min="0" max="1.50" step="0.05" value="0.75" />
+            <div class="slider-scale mono"><span>0.00</span><span>推荐 0.75</span><span>1.50</span></div>
+          </div>
+
+          <div class="sandbox-telemetry">
+            <div class="tele-row">
+              <span class="tele-k">三轴总倍率 Σw</span>
+              <span class="mono tele-v" id="sumWeightReadout">1.55</span>
+              <span class="guard-badge ok" id="guardBadge">≤ 1.80 稳态</span>
+            </div>
+            <div class="tele-row">
+              <span class="tele-k">相对默认选词翻转</span>
+              <span class="mono tele-v highlight-flip" id="flipDefaultCount">0 处</span>
+              <button class="link-btn" id="jumpFlipBtn" type="button">跳转翻转词 →</button>
+            </div>
+            <div class="tele-row">
+              <span class="tele-k">相对纯 C0 改写词数</span>
+              <span class="mono tele-v" id="flipC0Count">0 处</span>
+              <label class="inline-check">
+                <input type="checkbox" id="liveReplaceToggle" checked />
+                <span>正文实时替换</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Split Stage: Token Heatmap Left + Sticky Inspector Right -->
+      <div class="replay-stage">
+        <div class="panel stream-panel">
+          <div class="panel-head">
+            <div>
+              <h3 id="streamTitle">石炉酒馆的龙鳞讨价</h3>
+              <p class="panel-sub" id="streamSubtitle">悬停任意词预览贡献 · 点击锁定检视 · 下划线厚度表示模块残差强度</p>
+            </div>
+            <div class="stream-badges">
+              <span class="lock-indicator" id="lockIndicator">悬停即时预览</span>
+            </div>
+          </div>
+
+          <!-- Token Heatmap Canvas -->
+          <article class="token-canvas" id="tokenCanvas" aria-label="逐字模块贡献度热力正文"></article>
+
+          <!-- Passage Contribution Proportion Bar -->
+          <div class="proportion-box">
+            <div class="prop-header">
+              <span>全段主导模块占比分布</span>
+              <span class="mono muted" id="streamStatsText"></span>
+            </div>
+            <div class="prop-bar" id="proportionBar"></div>
+            <div class="prop-legend" id="proportionLegend"></div>
+          </div>
+        </div>
+
+        <!-- Sticky Right Inspector -->
+        <aside class="panel inspector-panel" id="tokenInspector" aria-label="逐词 Logits 检验面板">
+          <div class="inspector-head">
+            <div class="token-specimen-wrap">
+              <span class="mono token-idx" id="inspIndex">#01 / 64</span>
+              <div class="token-specimen" id="inspToken">「柜台」</div>
+            </div>
+            <div class="insp-meta-badges">
+              <span class="dom-badge" id="inspDomBadge">C0 底盘主导</span>
+              <span class="role-badge" id="inspRoleBadge">场景锚点</span>
+            </div>
+          </div>
+
+          <div class="flip-callout hidden" id="inspFlipCallout"></div>
+          <p class="mechanism-note" id="inspNote"></p>
+
+          <!-- ① Diverging Logit Residual Waterfall -->
+          <div class="insp-block">
+            <div class="insp-block-head">
+              <h4>① 各模块 Logit 残差贡献瀑布图</h4>
+              <span class="mono muted" id="inspLogitTotal">z_fused = 0.00</span>
+            </div>
+            <div class="waterfall-chart" id="waterfallChart"></div>
+          </div>
+
+          <!-- ② Top-5 Candidates Probability Comparison -->
+          <div class="insp-block">
+            <div class="insp-block-head">
+              <h4>② Top-5 候选词融合概率 vs 纯 C0 原概率</h4>
+              <span class="prob-legend">
+                <span><i class="swatch-fused"></i>融合后</span>
+                <span><i class="swatch-c0"></i>纯 C0</span>
+              </span>
+            </div>
+            <div class="candidates-list" id="candidatesList"></div>
+          </div>
+
+          <!-- ③ Entropy & Weight Snapshot -->
+          <div class="insp-block">
+            <div class="insp-block-head">
+              <h4>③ 实时熵值与模块权重快照</h4>
+              <span class="mono muted" id="inspTempTag">T = 0.70</span>
+            </div>
+            <div class="entropy-grid" id="entropyGrid"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 5-WAY ABLATION & BLIND EVAL ==================== -->
+    <section class="tab-panel" id="tab-ablation" role="tabpanel" aria-labelledby="tabBtnAblation">
+      <div class="panel controls-panel">
+        <div class="ablation-top-row">
+          <div>
+            <span class="section-eyebrow">5-WAY ABLATION &amp; BLIND EVALUATION BENCH</span>
+            <h2 id="ablationTitle">石桥税卡的药剂执照（五路消融脱敏对比）</h2>
+            <p class="panel-sub">严格同骨架、同解码超参、同随机种子对照 <code>F / P / J / A / B</code>；切换至「真·盲评模式」将彻底随机打乱顺序并抹除全部模型标签。</p>
+          </div>
+          <div class="ablation-actions">
+            <div class="segmented" id="evalModeToggle">
+              <button class="seg-btn active" data-eval-mode="reveal" type="button">对照分析模式 (F/P/J/A/B)</button>
+              <button class="seg-btn" data-eval-mode="blind" type="button">真·盲评模式 (α/β/γ/δ/ε)</button>
+            </div>
+            <button class="btn btn-ghost btn-sm hidden" id="reshuffleBlindBtn" type="button">重新洗牌</button>
+            <button class="btn btn-primary btn-sm hidden" id="unblindBtn" type="button">揭晓盲评对照</button>
+            <label class="btn btn-secondary btn-sm file-trigger">
+              <span>导入 blind_eval_pack.json</span>
+              <input type="file" id="blindFileInput" accept=".json,application/json" hidden />
+            </label>
+            <button class="btn btn-ghost btn-sm" id="downloadSampleBlindBtn" type="button">下载样例盲评包</button>
+          </div>
+        </div>
+
+        <div class="blind-banner hidden" id="blindStatusBanner">
+          <div class="blind-banner-left">
+            <span class="blind-pill">BLIND MODE ACTIVE</span>
+            <span>所有方法名称、训练参数与排序线索已彻底隐藏，仅展示匿名代号 <strong>方案 α / β / γ / δ / ε</strong>。请完成 1–5 分打分后再导出或揭晓。</span>
+          </div>
+          <span class="mono" id="blindProgressBanner">已完成：0 / 5</span>
+        </div>
+
+        <div class="blind-pager-bar hidden" id="blindPagerBar">
+          <div class="blind-pager-left">
+            <span class="blind-pager-pill">多题盲评包</span>
+            <button class="btn btn-ghost btn-sm" id="blindPrevItemBtn" type="button">← 上一题</button>
+            <select id="blindItemSelect" class="blind-item-select" aria-label="切换盲评题目"></select>
+            <button class="btn btn-ghost btn-sm" id="blindNextItemBtn" type="button">下一题 →</button>
+          </div>
+          <div class="blind-pager-right">
+            <span class="mono muted" id="blindPackProgressText">整包进度：0 / 16 题已评完</span>
+          </div>
+        </div>
+
+        <div class="skeleton-bar" id="ablationSkeletonBox"></div>
+      </div>
+
+      <!-- Rating Toolbar + Export -->
+      <div class="panel scorer-bar">
+        <div class="scorer-bar-left">
+          <div class="reviewer-field">
+            <label for="reviewerIdInput">评审员代号</label>
+            <input type="text" id="reviewerIdInput" value="reviewer_01" maxlength="32" />
+          </div>
+          <div class="score-progress-wrap">
+            <span>打分进度</span>
+            <strong class="mono" id="ratingCompletionText">0 / 5 方案已完整评分</strong>
+          </div>
+        </div>
+        <div class="scorer-bar-right">
+          <button class="btn btn-ghost btn-sm" id="resetScoresBtn" type="button">清空打分</button>
+          <button class="btn btn-primary btn-sm" id="exportScoresBtn" type="button">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M2.5 12v1.5a1 1 0 001 1h9a1 1 0 001-1V12"/>
+            </svg>
+            <span>一键导出评分 JSON</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Unblind Result Reveal Banner (shown after user clicks Unblind) -->
+      <div class="panel reveal-summary-panel hidden" id="unblindSummaryPanel"></div>
+
+      <!-- 5-Route Excerpt & Inline Scoring Cards -->
+      <div class="ablation-cards-grid" id="ablationCardsGrid"></div>
+
+      <!-- 7 Human Fingerprint Metrics Comparison Charts -->
+      <div class="panel metrics-panel">
+        <div class="panel-head">
+          <div>
+            <span class="section-eyebrow">QUANTITATIVE HUMAN FINGERPRINT BENCHMARK</span>
+            <h3>7 项真人语言指纹指标横向对比</h3>
+            <p class="panel-sub">虚线标尺为真人原笔参照基线（连词 <code>19.74/千字</code>、空间动作介词 <code>2.15/千字</code>、AI 套词 <code>0</code>、虚词 JS 散度越低越佳）；盲评模式下图表同步匿名化。</p>
+          </div>
+          <div class="segmented" id="metricsViewToggle">
+            <button class="seg-btn active" data-view="charts" type="button">SVG 条形图视图</button>
+            <button class="seg-btn" data-view="table" type="button">数值矩阵表</button>
+          </div>
+        </div>
+        <div class="metrics-charts-grid" id="metricsChartsGrid"></div>
+        <div class="metrics-table-wrap hidden" id="metricsTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ENGINEERING EVIDENCE DASHBOARD ==================== -->
+    <section class="tab-panel" id="tab-evidence" role="tabpanel" aria-labelledby="tabBtnEvidence">
+      <!-- Real C0@v1 Loss Curve Card -->
+      <div class="panel evidence-hero">
+        <div class="panel-head">
+          <div>
+            <span class="section-eyebrow">VERIFIED TRAINING TELEMETRY · T08 L1</span>
+            <h2><code>C0@v1</code> 冻结底盘验证损失 7 连降实测曲线</h2>
+            <p class="panel-sub">真实提取自 <code>C0_v1/lora_manifest.json</code> 与 <code>loss.jsonl</code>（Kaggle 免费 T4 · Qwen/Qwen3-8B-Base 4-bit NF4 · r=16, alpha=32, lr=5e-5, max_seq_len=3072）。</p>
+          </div>
+          <div class="chart-toggles">
+            <label class="inline-check">
+              <input type="checkbox" id="toggleTrainLossOverlay" checked />
+              <span>叠加 76 步训练 Loss</span>
+            </label>
+            <label class="inline-check">
+              <input type="checkbox" id="toggleLrCurve" />
+              <span>叠加余弦学习率曲线</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="loss-layout">
+          <div class="loss-svg-wrap" id="c0LossChartWrap"></div>
+          <div class="loss-side-facts" id="c0ManifestFacts"></div>
+        </div>
+      </div>
+
+      <!-- Three-Axis Orthogonal System Architecture SVG -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="section-eyebrow">SYSTEM ARCHITECTURE · V2.3</span>
+            <h2>三轴正交模块化中文小说 LoRA 端到端系统架构</h2>
+            <p class="panel-sub">上游物理隔离防串台（T10） → 冻结公共底盘 C0 → 题材 / 风格 / 去AI味三轴正交插件 → 做法 A 低延迟热插拔 &amp; 做法 B 逐词可解释融合。</p>
+          </div>
+        </div>
+        <div class="arch-svg-wrap" id="systemArchSvgWrap"></div>
+      </div>
+
+      <!-- Bottom Engineering Cards: ChunkedLMHeadTrainer + T10 Isolation -->
+      <div class="evidence-two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="section-eyebrow">MEMORY ENGINEERING · ZERO OOM ON FREE T4 15GB</span>
+              <h3><code>ChunkedLMHeadTrainer</code> 显存降压原理与实测对比</h3>
+            </div>
+            <span class="status-pill ok">数学完全等价 · 0 精度损</span>
+          </div>
+
+          <p class="body-copy">
+            <strong>核心痛点：</strong><code>Qwen3-8B</code> 词表规模高达 <code>V = 151,669</code>。在长篇小说场景 <code>max_seq_length = 3072</code> 下，标准 HuggingFace Trainer 一次性物化完整 <code>[1, 3072, 151669]</code> fp32 Logits 张量及反传梯度，瞬间制造 <strong>~3.5+ GiB 峰值尖刺</strong>，直接击穿免费 Kaggle T4（15 GB）显存。
+          </p>
+
+          <div class="vram-compare-svg" id="vramCompareSvg"></div>
+
+          <div class="algo-steps">
+            <div class="algo-step">
+              <span class="step-num mono">01</span>
+              <div>
+                <strong>掩码过滤仅投影目标正文</strong>
+                <p>剔除全部 Prompt / 骨架位置（<code>label == -100</code>），只保留 <code>act_h = shift_hidden[active_mask]</code>，跳过 40%+ 无效投影计算。</p>
+              </div>
+            </div>
+            <div class="algo-step">
+              <span class="step-num mono">02</span>
+              <div>
+                <strong>256-Token 分块 Checkpoint 交叉熵</strong>
+                <p>按 <code>lm_chunk_size = 256</code> 切块调用 <code>checkpoint(lm_head + CE(reduction="sum"))</code> 并累加后除以 <code>n_active</code>，峰值 Logits 显存直降 <strong>12×</strong>。</p>
+              </div>
+            </div>
+            <div class="algo-step">
+              <span class="step-num mono">03</span>
+              <div>
+                <strong>评测期零 Logits 缓存 + 冻结 C0 双重哈希锁</strong>
+                <p>开启 <code>prediction_loss_only=True</code> 根除 Eval OOM；训练前后校验冻结 <code>C0</code> 权重 SHA-256 零漂移及零初始化前向偏差 <code>&lt; 1e-2</code>。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="section-eyebrow">UPSTREAM ANTI-LEAKAGE · T10 VERIFICATION</span>
+              <h3><code>T10</code> 上下文物理隔离零泄密实证</h3>
+            </div>
+            <span class="status-pill ok">4 轮对抗 · 0 越权泄密</span>
+          </div>
+
+          <p class="body-copy">
+            多角色智斗与信息差博弈中，单上下文窗口（Omniscient Prompting）极易产生“上帝视角偷看”，导致角色在台词或心理中提前说破对手隐藏底牌。<code>T10</code> 通过<strong>物理销毁并重开独立空白上下文窗口</strong>彻底阻断跨角色记忆污染。
+          </p>
+
+          <div class="isolation-diagram" id="t10IsolationSvg"></div>
+
+          <div class="t10-evidence-grid">
+            <div class="t10-card fail">
+              <div class="t10-card-top">
+                <strong>对照基线 · 单窗口全知扮演</strong>
+                <span class="status-pill err">检出跨视角泄密</span>
+              </div>
+              <ul>
+                <li>同一对话历史同时包含甲方与乙方私有底牌</li>
+                <li>对抗探针在多轮推演中捕获跨角色隐藏机密词提前暴露</li>
+                <li>悬疑与博弈张力崩塌，信息差失效</li>
+              </ul>
+            </div>
+            <div class="t10-card pass">
+              <div class="t10-card-top">
+                <strong>T10 方案 · 物理清空分窗隔离</strong>
+                <span class="status-pill ok">4 / 4 轮 0 泄密</span>
+              </div>
+              <ul>
+                <li>每轮每位角色在独立空白窗口推理，仅见「公共场景 + 共享已发生台词 + 本人底牌」</li>
+                <li>通用用例《空匣交易》与长篇多轮对抗实测均达 <strong>0 处禁词越权泄密</strong></li>
+                <li>与下游 LoRA 语感重铸解耦：上游管逻辑与信息差，下游管真人活人语感</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="guardrails-strip">
+            <div class="gr-item">
+              <span class="mono gr-val">0 元</span>
+              <span class="gr-lbl">新增现金算力支出</span>
+            </div>
+            <div class="gr-item">
+              <span class="mono gr-val">T2×S1 = 0</span>
+              <span class="gr-lbl">未见组合零泄漏入库门禁</span>
+            </div>
+            <div class="gr-item">
+              <span class="mono gr-val">0 处 12-gram</span>
+              <span class="gr-lbl">R_deai 与主库重合防抄袭</span>
+            </div>
+            <div class="gr-item">
+              <span class="mono gr-val">4.77 / 5.0</span>
+              <span class="gr-lbl">双病灶回译异族互审信号分</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span><strong>Novel-LoRA Portfolio Demo</strong> · 零后端纯静态离线可运行 · 100% 通用脱敏展示</span>
+      <span class="muted">快捷键：<code>←</code> / <code>→</code> 逐词步进 · <code>Space</code> 播放/暂停 · <code>Esc</code> 解除锁定</span>
+    </div>
+  </footer>
+
+  <!-- Schema Reference Modal -->
+  <div class="modal-backdrop hidden" id="schemaModal" role="dialog" aria-modal="true" aria-labelledby="schemaModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="schemaModalTitle">评测 JSON 数据契约规范</h3>
+        <button class="btn btn-ghost btn-xs" id="closeSchemaBtn" type="button">关闭 ✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="panel-sub">本静态实验室零后端直连真实离线评测产物，拖入符合以下任一 Schema 的 JSON 即可切换为真实实验数据视图：</p>
+        <h4>1. 逐字贡献回放 · <code>trace_schema_version = "v2.3-token-trace-1.0"</code></h4>
+        <pre class="code-block"><code>{
+  "trace_schema_version": "v2.3-token-trace-1.0",
+  "base_model": "Qwen/Qwen3-8B-Base",
+  "traces": [{
+    "trace_id": "sample_01",
+    "title": "场景标题",
+    "genre_slot": "T1", "style_slot": "S1", "task_slot": "R_deai",
+    "default_weights": { "C0": 1.0, "T": 0.45, "S": 0.35, "R": 0.75 },
+    "temperature": 0.7,
+    "tokens": [{
+      "token": "偏偏",
+      "role": "高杠杆转折连词",
+      "para_break_before": false,
+      "candidates": [
+        { "token": "偏偏", "z_c0": 7.15, "d_T": 0.05, "d_S": 0.90, "d_R": 2.25 },
+        { "token": "然而", "z_c0": 8.55, "d_T": 0.00, "d_S": -0.55, "d_R": -2.30, "tag": "ai_cliche" }
+      ]
+    }]
+  }]
+}</code></pre>
+        <h4>2. 五路消融盲评包 · <code>blind_eval_pack.json</code></h4>
+        <pre class="code-block"><code>{
+  "eval_pack_version": "v2.3-blind-eval-1.0",
+  "title": "评测场景标题",
+  "prompt_skeleton": "共享场景骨架...",
+  "candidates": [{
+    "route_code": "B",
+    "route_name": "B · 做法B 融合",
+    "text": "模型生成正文...",
+    "metrics": {
+      "conjunction_per_1k": 19.4, "spatial_prep_per_1k": 2.2,
+      "ai_cliche_count": 0, "sent_len_std": 11.6,
+      "para_breath_chars": 71.0, "dialogue_ratio_pct": 40.2, "js_divergence": 0.049
+    }
+  }]
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Offline inline mirror of sample_traces.json + blind_eval_pack + C0 real metrics (zero-CORS on file://) -->
+  <script src="./sample_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+# 通用中文小说多风格 LoRA 创作系统 · 基线配置 (v2.2 精简启动版)
+version: "2.2-lean-start"
+created_at: "2026-12-28"
+
+base_model:
+  hf_id: "Qwen/Qwen3-8B-Base"
+  revision: "49e3418fbbbca6ecbdf9608b4d22e5a407081db4"
+  max_seq_length: 4096
+  local_model_cache_dir: "./models"  # 本地模型与 GGUF 缓存目录（可通过环境变量 LOCAL_MODELS_DIR 覆盖）
+
+slots:
+  common:
+    id: "C0"
+    rank: 16
+    alpha: 32
+  genre:
+    - id: "T1"
+      name: "西方奇幻"
+      rank: 8
+      alpha: 16
+    - id: "T2"
+      name: "东方仙侠"
+      rank: 8
+      alpha: 16
+  style:
+    - id: "S1"
+      name: "日轻轻快风"
+      rank_ablation: [4, 8]
+    - id: "S2"
+      name: "冷峻克制"
+      rank_policy: "inherit_best_from_S1"
+  unseen_heldout_combo: "T2xS1"  # 日轻仙侠作为唯一封存未见组合，T17 前严禁查看语义输出
+
+data_scale:
+  active_mode: "lean_350_7cell"  # 10 本高质量书「8训+2验」7格严格对称矩阵（C0 150 三题材/三风味均50/50/50 + 四专项各50 + 独立验证40，T2xS1=0）
+  lean_350:
+    C0: 150
+    T1: 50
+    T2: 50
+    S1: 50
+    S2: 50
+    validation_target: 40
+  standard_700:
+    C0: 300
+    T1: 100
+    T2: 100
+    S1: 100
+    S2: 100
+    validation_target: 60
+
+budget_guardrails:
+  new_cash_cap_cny: 0           # 优先零新增现金支出，任何付款须作者先确认
+  training_compute_stack:
+    primary: "kaggle_free_30h_t4_or_p100"
+    secondary: "colab_free_t4_16gb"
+    tertiary: "modelscope_or_pai_dsw_free_quota"
+    colab_paid_cu_verified: 0
+    checkpoint_every_n_steps: 10  # 免费会话防断连强制高频存盘
+  flagship_subscriptions:
+    chatgpt_pro: ["baseline_F_writing", "key_conflict_upstream_isolation", "30_sample_audit", "independent_redteam_review"]
+  aliyun_student_voucher_usage:
+    allowed: ["dashscope_api_for_skeleton_and_upstream", "lightweight_ecs_for_web_demo", "oss_backup"]
+    forbidden: ["payg_high_end_gpu_without_whitelist_check"]
+  target_platforms:
+    primary_phase1_candidate: "candidate_a"
+    secondary_candidate: "candidate_b"
+    exclusivity_note: "首发二选一，提交前核对当日创作端条款"
+
+evaluation_policy:
+  independent_readers_preferred: true
+  fallback_when_no_external_readers: "delayed_anonymous_self_blind"  # 隔天隐藏标签盲评，报告如实标注口径，不阻塞主线
+  primary_comparisons: ["F", "P", "J", "A", "B"]
+  segment_generation_chars: [1000, 1500]  # 控长分段防注意力退化刷字
