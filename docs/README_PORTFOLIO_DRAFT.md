@@ -29,15 +29,15 @@
 
 ```mermaid
 flowchart TD
-    subgraph U["上游宏观控制层（旗舰模型 · 零风格负担）"]
+    subgraph U ["上游宏观控制层（旗舰模型 · 零风格负担）"]
         T10["T10 物理清空上下文隔离排戏 · context_isolated_runner.py"]
         SKEL["中性可见事件骨架 / 300-600字微块切分 · microblock_deai_runner.py"]
         T10 --> SKEL
     end
 
-    subgraph M["三轴正交 LoRA 模块库（全员锚定冻结 C0@v1）"]
-        BASE["冻结基座 Qwen3-8B-Base (rev: 49e3418f...)"]
-        C0["公共底盘 C0@v1 (r=16, alpha=32) · 网文呼吸与骨架服从"]
+    subgraph M ["三轴正交 LoRA 模块库（全员锚定冻结 C0_v1）"]
+        BASE["冻结基座 Qwen3-8B-Base (rev 49e3418f)"]
+        C0["公共底盘 C0_v1 (r=16, alpha=32) · 网文呼吸与骨架服从"]
         AX1["轴 1 · 题材槽位 (r=8) · T1 西方奇幻 / T2 东方仙侠"]
         AX2["轴 2 · 风格槽位 (r=4/8) · S1 日轻轻快 / S2 冷峻克制"]
         AX3["轴 3 · 去味任务槽位 (v1 r=8 / v2 SFT+ORPO r=16) · R_deai 双病灶自然回译微块重铸"]
@@ -54,7 +54,7 @@ flowchart TD
     AX2 --> GATE
     AX3 --> GATE
 
-    subgraph E["双范式本地推理引擎（RTX 4060 8GB）"]
+    subgraph E ["双范式本地推理引擎（RTX 4060 8GB）"]
         PA["做法 A · 权重空间实时热插拔 · convert_qwen3_lora_gguf.py (2.35s 零依赖) + llama-server"]
         PB["做法 B · 解码期逐词 Logits 融合 · LogitsFusionEngine (delta_residual) + 留一法逐词归因"]
     end
@@ -62,10 +62,10 @@ flowchart TD
     GATE --> PA
     GATE --> PB
 
-    subgraph G["运行态质量护栏与评测闭环"]
+    subgraph G ["运行态质量护栏与评测闭环"]
         BO2["Best-of-2 本地生成 + 7 项语言指纹初筛 · metrics_dashboard/analyzer.py"]
         REF["异族纯事实守恒裁判 · 仅输出 A / B / KEEP_ORIG（严禁抢笔重写）"]
-        WEB["离线交互回放与 5 路盲评面板 · evaluation/ & web_demo/"]
+        WEB["离线交互回放与 5 路盲评面板 · evaluation/ 与 web_demo/"]
         BO2 --> REF
     end
 
